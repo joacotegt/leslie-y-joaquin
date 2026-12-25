@@ -1,0 +1,341 @@
+/* Invitación de Leslie & Joaquín.
+   Una sola hoja larga de papel de algodón sobre una superficie salvia.
+   Orden: fuentes · base · hoja · tarjeta (cabecera) · secciones · formulario · escena del sobre · revelado */
+
+@font-face { font-family: "Pinyon Script"; src: url(fuentes/pinyon-script-400-normal.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url(fuentes/cormorant-garamond-500-normal.woff2) format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url(fuentes/cormorant-garamond-600-normal.woff2) format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url(fuentes/cormorant-garamond-400-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --papel: #f3f1ea;
+  --tinta: #2c3830;        /* verde bosque: texto principal */
+  --tinta-suave: #4d594c;  /* texto secundario, AA sobre papel */
+  --salvia: #8d9b86;       /* filete y adornos */
+  --salvia-firme: #5d6c57; /* bordes de campos (3:1) */
+  --oro: #b49a60;          /* solo adornos */
+  --oro-texto: #7f6327;    /* dorado para letra grande */
+  --error: #8a2c1f;
+  --mesa: #8f9a86;
+  --mesa-tinta: #1d261f;
+  --serif: "Cormorant Garamond", "Cormorant", Garamond, "Times New Roman", serif;
+  --caligrafia: "Pinyon Script", "Snell Roundhand", "Apple Chancery", cursive;
+  --ancho: min(100vw, clamp(30rem, calc(100vh / 1.4), 40rem));
+  --ancho: min(100vw, clamp(30rem, round(down, calc(100svh / 1.4), 2px), 40rem));
+  --filete: clamp(9px, 2.6vw, 14px);
+  --lado: clamp(1.5rem, 7vw, 3.25rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--mesa-imagen, none) center / cover no-repeat fixed, var(--mesa);
+  overflow-y: scroll; scrollbar-color: rgba(29, 38, 31, .38) var(--mesa);   /* ancho constante: la carta no salta al terminar */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  color: var(--tinta);
+  font: 500 1.25rem/1.5 var(--serif);
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+/* La superficie: mismo grano del papel teñido de salvia, con la luz entrando desde arriba a la izquierda */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(120% 90% at 22% 12%, rgba(255, 252, 240, .34), rgba(255, 252, 240, 0) 58%),
+    radial-gradient(140% 110% at 50% 46%, rgba(20, 28, 20, 0) 45%, rgba(20, 28, 20, .30) 100%),
+    url(img/papel.webp) 0 0 / 320px 320px,
+    var(--mesa);
+  background-blend-mode: normal, normal, multiply, normal;
+  pointer-events: none;
+}
+/* superficie fotografiada (CONFIG.MATERIALES.mesa): sustituye al grano por procedimiento */
+html[style*="--mesa-imagen"] body::before { background: var(--mesa-imagen) center / cover no-repeat, var(--mesa); background-blend-mode: normal; }
+
+.oculto {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.junto { white-space: nowrap; }
+
+/* ---------- Hoja ---------- */
+.hoja {
+  position: relative;
+  z-index: 2;
+  width: var(--ancho);
+  margin: 0 auto;
+}
+.hoja-papel {
+  position: relative;
+  background: var(--papel) url(img/papel.webp) 0 0 / 320px 320px;
+  text-align: center;
+  padding-bottom: calc(var(--filete) + env(safe-area-inset-bottom, 0px));
+}
+/* filete fino salvia alrededor de toda la hoja */
+.hoja-papel::before {
+  content: "";
+  position: absolute;
+  inset: var(--filete);
+  border: 1px solid var(--salvia);
+  pointer-events: none;
+}
+@media (min-width: 30.0625rem) {
+  .hoja { margin-bottom: 3.5rem; }
+  .hoja-papel { box-shadow: 0 1px 3px rgba(22, 30, 22, .30), 0 14px 34px -6px rgba(22, 30, 22, .34); }
+}
+
+/* ---------- Tipografía común ---------- */
+.versal {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.7;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+}
+.caligrafia {
+  margin: 0;
+  font-family: var(--caligrafia);
+  font-weight: 400;
+  font-size: clamp(2.25rem, 9.4vw, 3.1rem);
+  line-height: 1.15;
+  color: var(--tinta);
+  text-wrap: balance;
+}
+.invita {
+  margin: 0 auto;
+  max-width: 19em;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.25rem, 5.4vw, 1.5rem);
+  line-height: 1.35;
+  color: var(--tinta);
+  text-wrap: balance;
+}
+.punto { color: var(--salvia-firme); }
+.filo { display: block; width: min(15rem, 62%); height: auto; margin: 0 auto; overflow: visible; }
+.filo-linea { fill: none; stroke: var(--oro); stroke-width: 1; }
+.filo-hoja { fill: var(--salvia); }
+
+/* ---------- Tarjeta: la cabecera es la carta que sale del sobre ---------- */
+.tarjeta {
+  min-height: calc(var(--ancho) * 1.4);
+  padding: calc(var(--filete) + clamp(1rem, 5vw, 2.25rem)) var(--lado) calc(var(--filete) + clamp(.75rem, 4vw, 2rem));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.sello-tarjeta { width: clamp(3.6rem, 17.5vw, 5.4rem); height: auto; display: block; margin-bottom: clamp(.4rem, 2.4vw, 1rem); }
+.save { letter-spacing: .34em; margin-right: -.34em; color: var(--tinta); }
+.nombres {
+  margin: clamp(.35rem, 2vw, .9rem) 0 clamp(.6rem, 3.4vw, 1.4rem);
+  font-family: var(--caligrafia);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 12.6vw, 4.6rem);
+  line-height: 1.12;
+  color: var(--oro-texto);
+  white-space: nowrap;
+}
+.nombres:focus { outline: none; }
+.nombres .y { font-size: .82em; padding: 0 .04em; }
+.tarjeta .filo { margin: clamp(.9rem, 4.6vw, 1.9rem) auto clamp(.5rem, 3vw, 1.2rem); }
+.fecha {
+  margin: 0;
+  font-size: clamp(2rem, 9.6vw, 3rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: .1em;
+  margin-right: -.1em;
+  color: var(--tinta);
+}
+.fecha span { color: var(--salvia-firme); }
+.cuando { margin-top: clamp(.2rem, 1.6vw, .6rem); max-width: 19rem; text-wrap: balance; }
+@media (max-width: 24rem) {
+  .versal { letter-spacing: .14em; }
+  .save { letter-spacing: .28em; margin-right: -.28em; }
+}
+
+/* ---------- Acuarela ---------- */
+.acuarela { position: relative; margin: 0; padding: 0 var(--filete); }
+.acuarela img { display: block; width: 100%; height: auto; }
+
+/* ---------- Secciones ---------- */
+.bloque { padding: clamp(1.75rem, 8vw, 3rem) var(--lado); }
+.bloque > .filo { margin-bottom: clamp(1.75rem, 8vw, 3rem); }
+.lugar { padding-top: clamp(.5rem, 3vw, 1.25rem); }
+.pin { display: block; width: 1.4rem; height: auto; margin: 0 auto .5rem; fill: none; stroke: var(--salvia-firme); stroke-width: 1.5; }
+.pin circle { fill: var(--salvia-firme); stroke: none; }
+.lugar .caligrafia { font-size: clamp(1.85rem, 8.3vw, 3.1rem); }
+.lugar .versal { margin-top: .35rem; }
+.hora { margin: .5rem 0 0; font-style: italic; font-weight: 400; font-size: 1.25rem; color: var(--tinta); }
+.botones { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 1.5rem; }
+.nota { margin: .9rem auto 0; max-width: 22em; font-style: italic; font-weight: 400; font-size: 1.0625rem; line-height: 1.4; color: var(--tinta-suave); }
+.nota a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+.nota a:hover { color: var(--tinta); }
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: .7rem 1.4rem;
+  border: 1px solid var(--tinta);
+  border-radius: 0;
+  background: transparent;
+  color: var(--tinta);
+  font: 600 1rem/1.3 var(--serif);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color .2s, color .2s, border-color .2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.boton:hover { background: var(--tinta); color: var(--papel); }
+.boton.lleno { background: var(--tinta); color: var(--papel); width: 100%; }
+.boton.lleno:hover { background: #1c241e; }
+.boton[aria-disabled="true"] { background: transparent; color: var(--tinta-suave); border: 1px dashed var(--salvia-firme); cursor: not-allowed; }
+:where(a, button, input, select, .opcion input + span):focus-visible,
+.opcion input:focus-visible + span { outline: 2px solid var(--tinta); outline-offset: 3px; }
+
+.titulo-versal { color: var(--tinta); letter-spacing: .3em; margin-right: -.3em; }
+.reloj { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 26rem; margin: .9rem auto 0; }
+.reloj[hidden] { display: none; }
+.reloj > div { padding: 0 .15rem; border-left: 1px solid var(--salvia); }
+.reloj > div:first-child { border-left: 0; }
+.reloj b { display: block; font-weight: 500; font-size: clamp(2rem, 9.4vw, 2.9rem); line-height: 1.1; font-variant-numeric: lining-nums tabular-nums; color: var(--tinta); }
+.reloj span { display: block; font-size: 1rem; line-height: 1.4; color: var(--tinta-suave); }
+.cuenta-texto { margin: .9rem auto 0; max-width: 20em; font-style: italic; font-weight: 400; color: var(--tinta); text-wrap: balance; }
+.js .reloj:not([hidden]) + .cuenta-texto { display: none; }
+
+.dress { margin: .5rem 0 0; font-size: clamp(1.35rem, 6vw, 1.7rem); font-weight: 500; letter-spacing: .34em; margin-right: -.34em; text-transform: uppercase; color: var(--tinta); }
+
+/* ---------- Formulario ---------- */
+.rsvp .invita { margin-top: .5rem; }
+form { max-width: 26rem; margin: 1.75rem auto 0; text-align: left; display: grid; gap: 1.35rem; }
+.campo { margin: 0; padding: 0; border: 0; min-width: 0; }
+label, legend { display: block; padding: 0; margin: 0 0 .45rem; font-size: 1rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--tinta-suave); }
+input[type="text"], select {
+  display: block; width: 100%; min-height: 3.25rem; padding: .6rem .9rem;
+  border: 1px solid var(--salvia-firme); border-radius: 0;
+  background-color: rgba(255, 255, 255, .55);
+  color: var(--tinta); font: 500 1.25rem/1.3 var(--serif);
+  -webkit-appearance: none; appearance: none;
+}
+select {
+  padding-right: 2.6rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.500l5 5 5-5' fill='none' stroke='%232c3830' stroke-width='1.4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 1rem center; background-size: .75rem;
+}
+input[aria-invalid="true"] { border-color: var(--error); border-width: 2px; }
+.error { margin: .45rem 0 0; color: var(--error); font-size: 1.125rem; font-weight: 600; line-height: 1.35; }
+.opciones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.opcion { position: relative; margin: 0; letter-spacing: 0; text-transform: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.opcion input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.opcion span {
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  min-height: 3.25rem; padding: .5rem .6rem;
+  border: 1px solid var(--salvia-firme); background: rgba(255, 255, 255, .55);
+  font-size: 1.1875rem; font-weight: 500; line-height: 1.2; color: var(--tinta);
+  transition: background-color .2s, color .2s;
+}
+.opcion input:checked + span { background: var(--tinta); border-color: var(--tinta); color: var(--papel); }
+form .nota { margin-top: -.5rem; text-align: center; }
+.aviso { margin: 1.25rem auto 0; max-width: 24em; font-style: italic; font-weight: 400; }
+
+.cierre { padding-bottom: clamp(2.5rem, 12vw, 4.5rem); }
+.sello-cierre { display: block; width: 4.4rem; height: auto; margin: 0 auto 1rem; }
+.firma { margin-top: .9rem; color: var(--oro-texto); font-size: clamp(2.4rem, 10.5vw, 3.4rem); }
+
+.musica {
+  position: fixed; z-index: 6; right: max(.75rem, env(safe-area-inset-right)); bottom: max(.75rem, env(safe-area-inset-bottom));
+  min-height: 2.75rem; padding: .4rem .9rem; border: 1px solid var(--tinta); border-radius: 0;
+  background: var(--papel); color: var(--tinta); font: 600 1rem/1.2 var(--serif); letter-spacing: .08em; cursor: pointer;
+}
+
+/* =====================================================================
+   Escena del sobre (solo con JavaScript; la crea invitacion.js)
+   Tres planos apilados: fondo del sobre (1) · la hoja (2) · frente del sobre (3)
+   ===================================================================== */
+html.intro { overflow: hidden scroll; scrollbar-color: transparent var(--mesa); overscroll-behavior: none; }
+html.intro body { overflow: hidden; height: 100%; position: fixed; inset: 0; }
+html.intro .hoja { visibility: hidden; }
+html.intro.en-sobre .hoja { visibility: visible; transform-origin: 0 0; will-change: transform; }
+html.intro.en-sobre .hoja-recorte { height: var(--recorte, 100vh); overflow: hidden; will-change: transform; }
+html.intro.en-sobre .hoja-papel { min-height: 100%; box-shadow: none; will-change: transform; }
+html.intro .musica { display: none; }
+
+.hoja-sombra {
+  position: absolute; left: 0; top: 0; width: 100%; z-index: -1; transform-origin: 50% 0;
+  box-shadow: 0 1px 3px rgba(22, 30, 22, .30), 0 14px 34px -6px rgba(22, 30, 22, .34);
+  pointer-events: none; will-change: transform, opacity;
+}
+.filete-pie { position: absolute; left: var(--filete); right: var(--filete); bottom: var(--filete); border-top: 1px solid var(--salvia); pointer-events: none; }
+.pliegue {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 72px; pointer-events: none; will-change: opacity;
+  background: linear-gradient(to bottom, rgba(60, 66, 50, 0), rgba(60, 66, 50, .07) 62%, rgba(60, 66, 50, .02) 86%, rgba(255, 255, 255, .5) 100%);
+}
+
+.escena { position: fixed; inset: 0; overflow: hidden; pointer-events: none; contain: layout style; }
+.escena-fondo { z-index: 1; }
+.escena-frente { z-index: 3; pointer-events: auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+.sobre-entrada, .sobre-grupo { position: absolute; left: 0; top: 0; will-change: transform, opacity; }
+.sobre-grupo > *, .solapa > * { position: absolute; }
+.sobre-grupo canvas, .solapa canvas { display: block; pointer-events: none; }
+.sobre-sombra { left: 0; top: 0; width: 100%; height: 100%; border-radius: 2px; box-shadow: 1px 2px 3px rgba(18, 26, 18, .42), 6px 18px 34px -4px rgba(18, 26, 18, .50), 14px 44px 70px -18px rgba(18, 26, 18, .45); }
+.solapa { left: 0; top: 0; width: 100%; transform-origin: 50% 0; will-change: transform, opacity; }
+.capa { will-change: transform, opacity; }
+.con-3d .sobre-grupo > *:not(.sobre-3d) { display: none; }
+.sobre-grupo > .sobre-3d { max-width: none; }
+.sello-entero, .sello-mitad { background: url(img/sello.webp) center / 100% 100% no-repeat; will-change: transform, opacity; }
+.sello-sombra { border-radius: 50%; background: radial-gradient(closest-side, rgba(10, 18, 10, .55), rgba(10, 18, 10, .32) 55%, rgba(10, 18, 10, 0)); will-change: transform, opacity; }
+/* máscaras sin archivo externo: con file:// Chrome bloquea por CORS las imágenes usadas como máscara */
+.brillo { position: absolute; inset: 7% 9% 9% 7%; overflow: hidden; border-radius: 50%; }
+.brillo i { position: absolute; top: -20%; left: 0; width: 42%; height: 140%; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 250, .5) 50%, rgba(255, 255, 255, 0)); transform: translateX(-140%) skewX(-12deg); will-change: transform; }
+
+.escena-texto { position: absolute; left: 0; right: 0; margin: 0; padding: 0 1rem; text-align: center; color: var(--mesa-tinta); will-change: opacity; }
+.escena-texto.arriba { font-size: 1rem; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; line-height: 1.4; }
+.escena-texto.arriba b { display: block; margin-top: .1em; font: 400 clamp(2.3rem, 10.5vw, 3rem)/1.1 var(--caligrafia); letter-spacing: 0; text-transform: none; }
+.escena-texto.saltar { top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + .9rem); font-size: 1rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: 0; text-shadow: 0 0 .5em rgba(243,241,234,.9), 0 0 1.2em rgba(243,241,234,.7); pointer-events: none; }
+.escena-texto.abajo { font-size: 1rem; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; }
+.abrir { position: absolute; margin: 0; padding: 0; border: 0; border-radius: 3px; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.abrir:focus-visible { outline: 3px solid var(--mesa-tinta); outline-offset: 6px; }
+.capa-antesala, .capa-ambiente { position: absolute; inset: 0; pointer-events: none; }
+
+/* ---------- Revelado de la acuarela: aguada, manchas y detalle (solo opacidad).
+   Las manchas van incrustadas (data URI) por la misma razón que arriba; salen de img/mancha-*.webp ---------- */
+.acuarela { --mancha-1: url(data:image/webp;base64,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); --mancha-2: url(data:image/webp;base64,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); }
+.acuarela .mano { position: absolute; inset: 0 var(--filete); background: center / 100% 100% no-repeat; opacity: 0; pointer-events: none; }
+.acuarela.por-pintar > img { opacity: 0; }
+.acuarela .mano.m1, .acuarela .mano.m2 { background-image: url(img/aguada.webp); }
+.acuarela .mano.m2 { filter: opacity(.55); }
+.acuarela .mano.m3, .acuarela .mano.m4, .acuarela .mano.pincelada { background-image: url(img/acuarela.webp); }
+.acuarela .mano.m1, .acuarela .mano.m3 { -webkit-mask: var(--mancha-1) center / 100% 100% no-repeat; mask: var(--mancha-1) center / 100% 100% no-repeat; }
+.acuarela .mano.m4 { -webkit-mask: var(--mancha-2) center / 100% 100% no-repeat; mask: var(--mancha-2) center / 100% 100% no-repeat; }
+
+@media print {
+  html { background: #fff; } body::before, .escena, .musica { display: none !important; }
+  html.intro .hoja { visibility: visible; }
+}
+@media (max-width: 24rem) { .escena-texto.arriba, .escena-texto.abajo { letter-spacing: .14em; } }
+
+/* invitación al primer toque, sobre los velos */
+.escena-texto.umbral { position: absolute; top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(1.6rem, 7vh, 4rem)); text-align: center; font: 600 1.0625rem/1.4 var(--serif); letter-spacing: .2em; text-transform: uppercase; color: #1d261f; opacity: 0; pointer-events: none; transition: opacity .35s ease; text-shadow: 0 0 .5em rgba(250, 249, 243, .95), 0 0 1.3em rgba(250, 249, 243, .8); }
+.escena-texto.umbral.visible { opacity: 1; transition: opacity .9s ease .5s; }
+
+.escena-texto.saltar { display: none; }   /* la secuencia ya avanza por toques; un toque igual la adelanta */
+
+html:not(.js) .cuenta { display: none; }   /* sin JavaScript no hay contador: se oculta el bloque completo */
+.lugar .botones { margin-top: 1.5rem; }
+
+.versal { font-variant-numeric: lining-nums; }   /* el 10 a la altura de las mayúsculas */
