@@ -1,0 +1,57 @@
+/* Módulo aperturas · reproductor. La apertura cubre toda la pantalla en móvil;
+   en escritorio queda una página vertical centrada sobre un fondo desenfocado. */
+@font-face { font-family: "Pinyon Script"; src: url(fuentes/pinyon-script-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url(fuentes/cormorant-garamond-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url(fuentes/cormorant-garamond-400-italic.woff2) format("woff2"); font-style: italic; font-display: swap; }
+
+:root { --papel: #f4efe3; --tinta: #4a3a2c; --alto: 100vh; }
+@supports (height: 100dvh) { :root { --alto: 100dvh; } }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--papel); color: var(--tinta); }
+body { font-family: "Cormorant Garamond", Georgia, serif; overflow: hidden; }
+
+.fondo { position: fixed; inset: -6%; background: center / cover no-repeat var(--papel); background-image: var(--fondo); filter: blur(34px) saturate(.8); opacity: .55; }
+
+.escena { position: relative; margin: 0 auto; height: var(--alto); width: 100%; overflow: hidden; background: var(--papel); container-type: size; }
+/* escritorio o pantalla apaisada: página vertical 9:19,5 centrada */
+@media (min-aspect-ratio: 3/4) {
+  .escena { width: auto; aspect-ratio: 9 / 19.5; max-width: 100%; box-shadow: 0 30px 80px rgb(60 45 25 / .28), 0 2px 6px rgb(60 45 25 / .18); }
+}
+
+.final, video, .cartel { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+video { opacity: 0; pointer-events: none; }
+[data-estado="abriendo"] video { opacity: 1; }
+[data-estado="abierta"] video { display: none; }
+
+.abrir { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; color: inherit; font: inherit; -webkit-tap-highlight-color: transparent; }
+.abrir:focus-visible { outline: 3px solid var(--tinta); outline-offset: -8px; }
+[data-estado="abriendo"] .abrir, [data-estado="abierta"] .abrir { opacity: 0; pointer-events: none; }
+[data-estado="abierta"] .abrir { visibility: hidden; }
+
+.pista { position: absolute; left: 0; right: 0; top: 76.5cqh; display: grid; justify-items: center; gap: 1.6cqh; font-size: clamp(.8rem, 2.05cqh, 1.15rem); letter-spacing: .22em; text-transform: uppercase; }
+.aro { width: 6.2cqh; aspect-ratio: 1; border-radius: 50%; border: 1px solid rgb(74 58 44 / .55); position: relative; }
+.aro::before { content: ""; position: absolute; inset: 34%; border-radius: 50%; background: rgb(74 58 44 / .7); }
+@media (prefers-reduced-motion: no-preference) {
+  .aro::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid rgb(74 58 44 / .5); animation: latido 2.4s ease-out infinite; }
+  @keyframes latido { from { transform: scale(1); opacity: .8; } 70%, to { transform: scale(1.75); opacity: 0; } }
+}
+
+/* portada que aparece al terminar la apertura (el interior de la invitación se define más adelante) */
+.portada { position: absolute; left: 0; right: 0; top: 6.5cqh; text-align: center; padding: 0 5cqw; opacity: 0; transform: translateY(1.2cqh); }
+[data-estado="abierta"] .portada { opacity: 1; transform: none; transition: opacity 1.1s ease .1s, transform 1.3s cubic-bezier(.2, .7, .2, 1) .1s; }
+.portada h1 { margin: .4cqh 0 1.2cqh; font: 400 clamp(2.2rem, 12.4cqw, 5.4rem)/1.15 "Pinyon Script", cursive; text-wrap: balance; }
+.portada h1 span { font-size: .8em; }
+.antes { margin: 0; font-style: italic; font-size: clamp(1rem, 2.5cqh, 1.5rem); }
+.dato { margin: .5cqh 0 0; font-size: clamp(.78rem, 1.85cqh, 1.1rem); letter-spacing: .2em; text-transform: uppercase; }
+
+/* selector de variantes: herramienta de comparación, no forma parte de la invitación */
+/* va arriba: abajo taparía el relieve de la arboleda del cartón */
+.variantes { position: absolute; left: 0; right: 0; top: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem .8rem; padding: max(.5rem, env(safe-area-inset-top, 0px)) .5rem .5rem; }
+.variantes div { display: flex; gap: .3rem; }
+.variantes button { min-height: 44px; padding: 0 .8rem; border-radius: 999px; border: 1px solid rgb(74 58 44 / .35); background: rgb(250 246 236 / .82); color: var(--tinta); font: 500 .95rem "Cormorant Garamond", Georgia, serif; letter-spacing: .04em; cursor: pointer; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: background .15s ease-out, transform .15s ease-out; }
+.variantes button:hover { background: #fffaf0; }
+.variantes button:active { transform: scale(.97); }
+.variantes button[aria-pressed="true"] { background: var(--tinta); color: #fbf6ea; border-color: var(--tinta); }
+.variantes button:focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; }
+[data-estado="abriendo"] .variantes { opacity: 0; pointer-events: none; }
+.variantes { transition: opacity .3s ease; }
