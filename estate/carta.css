@@ -1,0 +1,345 @@
+/* Carta completa · Leslie & Joaquín. Pensada primero para móvil: una columna.
+   En escritorio la carta queda como una página vertical centrada sobre un fondo desenfocado. */
+@font-face { font-family: "Pinyon Script"; src: url(fuentes/pinyon-script-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url(fuentes/cormorant-garamond-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url(fuentes/cormorant-garamond-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url(fuentes/cormorant-garamond-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url(fuentes/cormorant-garamond-400-italic.woff2) format("woff2"); font-style: italic; font-display: swap; }
+
+:root {
+  --papel: #f4efe3; --tinta: #4a3a2c; --suave: #6f5f4f; --salvia: #a9b89a; --lino: #e3e8d9; --olivo: #55643f; --coral: #b5654c;
+  --alto: 100vh;
+}
+@supports (height: 100dvh) { :root { --alto: 100dvh; } }
+* { box-sizing: border-box; }
+html { background: var(--papel); color: var(--tinta); -webkit-text-size-adjust: 100%; }
+html.cerrada, html.cerrada body { overflow: hidden; height: 100%; }
+body { margin: 0; font: 500 1.2rem/1.5 "Cormorant Garamond", Georgia, serif; }
+img { display: block; max-width: 100%; height: auto; }
+
+.fondo { position: fixed; inset: -6%; z-index: -1; background: center / cover no-repeat var(--papel) url(aperturas/puertas-foto-final.webp?v=4); filter: blur(34px) saturate(.8); opacity: .5; }
+.carta { position: relative; width: min(100%, 30rem); margin: 0 auto; background: var(--papel) url(papel.webp) center top / 30rem auto; overflow: clip; box-shadow: 0 0 80px rgb(60 45 25 / .25); }
+
+/* ---------- 0 · Apertura (heredada del módulo aperturas) ---------- */
+.escena { position: relative; height: var(--alto); overflow: hidden; background: var(--papel); container-type: size; }
+.final, .escena video, .cartel { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.escena video { opacity: 0; pointer-events: none; }
+[data-estado="abriendo"] video { opacity: 1; }
+[data-estado="abierta"] video { display: none; }
+.abrir { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; color: inherit; font: inherit; -webkit-tap-highlight-color: transparent; }
+.abrir:focus-visible { outline: 3px solid var(--tinta); outline-offset: -8px; }
+[data-estado="abriendo"] .abrir, [data-estado="abierta"] .abrir { opacity: 0; pointer-events: none; }
+[data-estado="abierta"] .abrir { visibility: hidden; }
+.pista { position: absolute; left: 0; right: 0; top: 77.5cqh; text-align: center; font-size: clamp(.62rem, 1.45cqh, .85rem); letter-spacing: .5em; text-indent: .5em; text-transform: uppercase; color: rgb(74 58 44 / .5); }
+.portada { position: absolute; left: 0; right: 0; top: 6.5cqh; text-align: center; padding: 0 5cqw; opacity: 0; transform: translateY(1.2cqh); }
+[data-estado="abierta"] .portada { opacity: 1; transform: none; transition: opacity 1.1s ease .1s, transform 1.3s cubic-bezier(.2, .7, .2, 1) .1s; }
+.portada h1 { margin: .4cqh 0 1.2cqh; font: 400 clamp(2.2rem, 12.4cqw, 5.4rem)/1.15 "Pinyon Script", cursive; text-wrap: balance; }
+.portada h1 span { font-size: .8em; }
+.antes { margin: 0; font-style: italic; font-size: clamp(1rem, 2.5cqh, 1.5rem); }
+.dato { margin: .5cqh 0 0; font-size: clamp(.78rem, 1.85cqh, 1.1rem); letter-spacing: .2em; text-transform: uppercase; }
+.desliza { position: absolute; left: 0; right: 0; bottom: max(2.5cqh, env(safe-area-inset-bottom, 0px)); margin: 0; text-align: center; font-size: .8rem; letter-spacing: .24em; text-transform: uppercase; color: var(--tinta); opacity: 0; }
+[data-estado="abierta"] .desliza { opacity: 1; transition: opacity 1s ease 1.6s; }
+.desliza::after { content: ""; display: block; width: 1px; height: 1.6rem; margin: .5rem auto 0; background: currentColor; }
+
+/* ---------- Bloques ---------- */
+.bloque { padding: 4.5rem 1.75rem; text-align: center; }
+.bloque.lino { background: var(--lino); background-image: repeating-linear-gradient(0deg, rgb(85 100 63 / .05) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgb(85 100 63 / .05) 0 1px, transparent 1px 3px); border-block: 1px dashed rgb(85 100 63 / .45); }
+.bloque > * { margin-block: 0; }
+.bloque > * + * { margin-block-start: 1.1rem; }
+h2, .firma { font: 400 2.9rem/1.1 "Pinyon Script", cursive; text-wrap: balance; }
+/* separador bajo los títulos: ramita de laurel de costado, sin colores (laurel_palido.py) */
+h2::after { content: ""; display: block; width: 6.6rem; aspect-ratio: 900 / 183; margin: .5rem auto 0; background: url(img/laurel-palido.webp?v=2) center / contain no-repeat; mix-blend-mode: multiply; }
+h3 { margin: 0; font: 600 1.3rem/1.25 "Cormorant Garamond", Georgia, serif; }
+h3.grande { font-size: 1.65rem; font-weight: 500; }
+p { text-wrap: pretty; }
+address { font-style: italic; }
+.oculto { position: absolute; clip-path: inset(50%); overflow: hidden; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; white-space: nowrap; }
+.versal { font-size: .82rem; letter-spacing: .22em; text-transform: uppercase; color: var(--suave); }
+.bloque > .versal + * { margin-block-start: .25rem; }
+.nota { font-style: italic; color: var(--suave); }
+.carta-texto { font-style: italic; font-size: 1.4rem; line-height: 1.45; }
+
+/* las ilustraciones aisladas vienen sobre blanco y se funden con el papel */
+/* la mezcla va en el elemento que lleva la animación de entrada: si fuera en un hijo, quedaría aislada y se vería el recuadro blanco */
+.pieza, .taco, .horario li, .mariposa { mix-blend-mode: multiply; }
+.pieza { width: 82%; margin-inline: auto; }
+.pieza.chica { width: 46%; }
+.pieza.grande { width: 100%; }
+
+.enlace { display: inline-block; min-height: 48px; padding: .7rem .4rem; border: 0; background: none; cursor: pointer; color: var(--coral); font: 600 .9rem/1.2 "Cormorant Garamond", Georgia, serif; letter-spacing: .2em; text-transform: uppercase; text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 1px; }
+.enlace:hover { color: var(--tinta); }
+:focus-visible { outline: 2px solid var(--olivo); outline-offset: 3px; }
+
+/* ---------- 2 · Cuenta atrás ---------- */
+.taco { position: relative; width: 70%; margin-inline: auto; container-type: inline-size; }
+.taco-hoja { position: absolute; left: 31%; right: 31%; top: 34%; height: 38%; margin: 0; display: grid; align-content: center; line-height: 1; color: var(--tinta); }
+.taco-mes, .taco-sem { font-size: 5.2cqw; letter-spacing: .2em; text-transform: uppercase; }
+.taco-dia { font: 600 26cqw/1 "Cormorant Garamond", Georgia, serif; color: var(--olivo); font-variant-numeric: lining-nums; }
+.cuenta { display: grid; grid-template-columns: repeat(4, 1fr); gap: .25rem; margin-inline: auto; max-width: 21rem; }
+.cuenta div { display: flex; flex-direction: column; padding: .6rem 0; }
+.cuenta div + div { border-inline-start: 1px dashed rgb(85 100 63 / .45); }
+.cuenta dd { margin: 0; font-size: 2.1rem; line-height: 1.1; font-variant-numeric: lining-nums tabular-nums; }
+.cuenta dt { font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: var(--suave); }
+
+/* ---------- Marcos: cada sección encaja su contenido en una silueta distinta ----------
+   La forma va en ::before (relleno); el pespunte interior es un rectángulo metido lo bastante para no tocar los cortes. */
+.marco { --f: #fffaf0; --ojal: linear-gradient(#0000, #0000); --luz: radial-gradient(120% 85% at 45% 35%, rgb(255 255 255 / .16), #0000 55%, rgb(110 80 40 / .09)); position: relative; isolation: isolate; padding: 2.6rem 1.6rem; filter: drop-shadow(0 .15rem .2rem rgb(60 45 25 / .18)) drop-shadow(0 .6rem 1rem rgb(60 45 25 / .12)); }
+/* el relleno es el cartón de la apertura (carton.webp), teñido con el color de la tarjeta: otra textura que el papel del fondo */
+/* canto redondeado: esquinas suaves, luz arriba y a la izquierda, sombra abajo y a la derecha, como el canto de la tapa */
+.marco::before { content: ""; position: absolute; inset: 0; z-index: -2; border-radius: .32rem; box-shadow: inset 0 2px 1px rgb(255 255 255 / .75), inset 2px 0 1px rgb(255 255 255 / .5), inset 0 5px 6px -3px rgb(255 255 255 / .45), inset 0 -3px 3px rgb(90 65 30 / .24), inset -2px 0 2px rgb(90 65 30 / .16), inset 0 -7px 7px -5px rgb(90 65 30 / .18); background: var(--ojal), var(--luz), url(carton.webp) center top / 15rem auto, var(--f); background-blend-mode: normal, normal, multiply, normal; }
+/* líneas hundidas, como las de la tapa de la apertura: dos surcos (sombra) con su canto de luz, medidos sobre la tapa.
+   Van con anillos (borde + sombras sin desenfoque apenas) para que sigan la forma de cada tarjeta. */
+.marco::after { content: ""; position: absolute; inset: 1rem; z-index: -1; border: 2px solid rgb(70 52 30 / .2); box-shadow: 0 -1px 0 0 rgb(255 255 255 / .35), inset 0 0 0 2px rgb(255 255 255 / .3), inset 0 0 1px 4px rgb(70 52 30 / .24), inset 0 0 2px 6px rgb(255 255 255 / .28); pointer-events: none; }
+/* arboleda en bajo relieve al pie: recorte de la tapa (relieve-arboleda.webp, gris neutro: con hard-light solo deja luces y sombras) */
+.marco.relieve { padding-bottom: 11.4rem; }
+.marco.relieve::before { background: var(--ojal), var(--luz), url(relieve-arboleda.webp) center bottom 2rem / calc(100% - 3.4rem) auto no-repeat, url(carton.webp) center top / 15rem auto, var(--f); background-blend-mode: normal, normal, hard-light, multiply, normal; }
+.marco > * { margin-block: 0; }
+.marco > * + * { margin-block-start: 1rem; }
+.marco + .marco { margin-block-start: 1.6rem; }
+/* arco de medio punto */
+.marco-arco { padding-top: 6rem; }
+.marco-arco::before { border-radius: 14rem 14rem .3rem .3rem; }
+.marco-arco::after { border-radius: 13rem 13rem .2rem .2rem; }
+/* octógono: esquinas en chaflán */
+.marco-octo::before { clip-path: polygon(1.6rem 0, calc(100% - 1.6rem) 0, 100% 1.6rem, 100% calc(100% - 1.6rem), calc(100% - 1.6rem) 100%, 1.6rem 100%, 0 calc(100% - 1.6rem), 0 1.6rem); }
+/* entrada: esquinas mordidas en círculo */
+.marco-entrada::before { -webkit-mask: radial-gradient(1.3rem at 0 0, #0000 98%, #000) 0 0, radial-gradient(1.3rem at 100% 0, #0000 98%, #000) 100% 0, radial-gradient(1.3rem at 0 100%, #0000 98%, #000) 0 100%, radial-gradient(1.3rem at 100% 100%, #0000 98%, #000) 100% 100%; -webkit-mask-size: 51% 51%; -webkit-mask-repeat: no-repeat; mask: radial-gradient(1.3rem at 0 0, #0000 98%, #000) 0 0, radial-gradient(1.3rem at 100% 0, #0000 98%, #000) 100% 0, radial-gradient(1.3rem at 0 100%, #0000 98%, #000) 0 100%, radial-gradient(1.3rem at 100% 100%, #0000 98%, #000) 100% 100%; mask-size: 51% 51%; mask-repeat: no-repeat; }
+.marco-entrada::after { inset: 1.5rem; }
+/* etiqueta: chaflán arriba y ojal */
+.marco-etiqueta { --f: #e9dcc2; padding-top: 4rem; }
+.marco-etiqueta { --ojal: radial-gradient(circle at 50% 1.7rem, var(--papel) 0 .42rem, #b9a67f .45rem .62rem, #0000 .65rem); }
+.marco-etiqueta::before { clip-path: polygon(2.2rem 0, calc(100% - 2.2rem) 0, 100% 2.2rem, 100% 100%, 0 100%, 0 2.2rem); }
+.marco-etiqueta::after { top: 3rem; }
+/* medallón ovalado */
+.marco-medallon { padding: 3.6rem 2.4rem; }
+.marco-medallon::before { border-radius: 50% / 22%; }
+.marco-medallon::after { inset: .8rem; border-radius: 50% / 22%; }
+
+/* ---------- 3 · Rasca y descubre ---------- */
+.rasca { position: relative; width: 86%; margin-inline: auto; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 12rem 12rem .4rem .4rem; box-shadow: 0 .8rem 1.8rem rgb(60 45 25 / .22), 0 0 0 .45rem #fffdf7, 0 0 0 calc(.45rem + 1px) rgb(85 100 63 / .5); background: var(--lino); }
+.vista { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.capa { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; transition: opacity .8s ease; }
+[data-descubierta="si"] .capa { opacity: 0; pointer-events: none; }
+
+/* ---------- 4 · El día: mesa vista desde arriba, más larga que la pantalla ----------
+   v1 (index.html?mesa=v1): la mesa va sobre color liso (sin la fibra del papel) y se funde con la carta arriba y abajo. */
+.bloque.mesa { position: relative; isolation: isolate; container-type: inline-size; aspect-ratio: 1000 / 3200; padding: 2.5% 0 21%; display: flex; flex-direction: column; }
+.bloque.mesa::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url(img/mesa-larga.webp) center / 100% 100% no-repeat, var(--papel); background-blend-mode: multiply, normal; -webkit-mask-image: linear-gradient(#0000 .5%, #000 3.5%, #000 96.5%, #0000 99.5%); mask-image: linear-gradient(#0000 .5%, #000 3.5%, #000 96.5%, #0000 99.5%); }
+.bloque.mesa > * { margin: 0; }
+.mesa h2 { font-size: 10cqw; }
+.mesa h2::after { display: none; }
+.bloque.mesa .horario { flex: 1; width: 47%; margin: 22cqw auto 0; display: flex; flex-direction: column; justify-content: space-evenly; gap: 0; }
+.mesa .horario li + li::before { display: none; }
+.mesa .horario img { width: 38cqw; max-width: none; height: auto; margin-block: -4cqw -3cqw; }
+.mesa .horario .hora { font-size: 3.6cqw; }
+.mesa .horario h3 { font-size: 5.6cqw; margin: 0; }
+.mesa .horario li > p:last-child { font-size: 4cqw; line-height: 1.35; margin-top: .6cqw; }
+/* v2 (la que se ve; clase v2 en la sección): el cuenco sale de la mesa por arriba y el mantel cuelga por abajo.
+   La imagen viene sobre blanco y se multiplica sobre la carta, así lo que sobresale queda sobre el papel.
+   La sección no puede ser contenedor ni aislarse (cortaría la mezcla): las medidas van en --u, 1 % del ancho de la carta. */
+.bloque.mesa.v2 { --u: min(1vw, .3rem); isolation: auto; container-type: normal; padding: calc(30 * var(--u)) 0 calc(27 * var(--u)); background: linear-gradient(#0000 4.4%, var(--papel) 5.4%, var(--papel) 93.8%, #0000 94.8%); }
+.bloque.mesa.v2::before { z-index: auto; background: url(img/mesa-larga-v2.webp) center / 100% 100% no-repeat; mix-blend-mode: multiply; -webkit-mask-image: none; mask-image: none; pointer-events: none; }
+.bloque.mesa.v2 > * { position: relative; }
+.mesa.v2 h2 { font-size: calc(10 * var(--u)); }
+.bloque.mesa.v2 .horario { margin-top: calc(3 * var(--u)); }
+.mesa.v2 .horario img { width: calc(38 * var(--u)); margin-block: calc(-4 * var(--u)) calc(-3 * var(--u)); }
+.mesa.v2 .horario .hora { font-size: calc(3.6 * var(--u)); }
+.mesa.v2 .horario h3 { font-size: calc(5.6 * var(--u)); }
+.mesa.v2 .horario li > p:last-child { font-size: calc(4 * var(--u)); margin-top: calc(.6 * var(--u)); }
+.horario { list-style: none; padding: 0; display: grid; gap: 2.2rem; }
+.horario li { display: grid; justify-items: center; }
+.horario img { width: 34%; }
+.horario p { margin: 0; }
+.hora { font-size: 1rem; letter-spacing: .2em; color: var(--olivo); font-variant-numeric: lining-nums; }
+.horario li > p:last-child { font-style: italic; color: var(--suave); }
+.horario li + li::before { content: ""; width: 1px; height: 1.8rem; margin-bottom: 1rem; background: repeating-linear-gradient(var(--olivo) 0 4px, transparent 4px 8px); opacity: .6; }
+
+/* ---------- 5 · El lugar ---------- */
+.lamina { margin-inline: 0; padding: .6rem; background: #fffdf7; box-shadow: 0 .5rem 1.4rem rgb(60 45 25 / .2); rotate: -1.5deg; }
+.lamina img { width: 100%; }
+
+/* "El lugar": la acuarela montada sobre cartón, a todo el ancho de la carta, con una estampilla encima */
+.marco.postal { --f: #efe4cf; margin-inline: -1.15rem; padding: 1.5rem 1.3rem; rotate: -1.2deg; }
+.marco.postal > img { width: 100%; mix-blend-mode: multiply; }
+.sello { position: absolute; top: -1.5rem; right: .3rem; width: 5rem; margin: 0; rotate: 5deg; }
+.sello > img { width: 100%; filter: drop-shadow(0 .08rem .1rem rgb(60 45 25 / .35)) drop-shadow(0 .3rem .4rem rgb(60 45 25 / .18)); }
+
+/* ---------- 6 · Alojamiento / copiar ---------- */
+.ficha { padding: 1.3rem 1rem; border: 1px dashed rgb(85 100 63 / .55); border-radius: .3rem; background: rgb(255 253 247 / .6); }
+.ficha > * { margin: 0; }
+.ficha > * + * { margin-top: .4rem; }
+.ficha .versal { margin-top: 1rem; }
+.codigo { margin: 0; font-size: 1.25rem; letter-spacing: .12em; font-variant-numeric: lining-nums; overflow-wrap: anywhere; }
+.copiar { display: grid; justify-items: center; }
+.aviso { min-height: 1.4em; font-style: italic; font-size: 1rem; color: var(--olivo); opacity: 0; transition: opacity .2s ease; }
+.aviso:not(:empty) { opacity: 1; }
+
+/* ---------- 7 · Telas ---------- */
+.telas { list-style: none; padding: 0; display: flex; justify-content: center; gap: 1.4rem; font-size: .82rem; letter-spacing: .16em; text-transform: uppercase; color: var(--suave); }
+.telas li::before { content: ""; display: block; width: 3.2rem; aspect-ratio: 1; margin: 0 auto .5rem; background: var(--c); border: 1px solid rgb(74 58 44 / .25); rotate: -4deg; box-shadow: 0 2px 5px rgb(60 45 25 / .18); }
+.telas li:nth-child(2)::before { rotate: 3deg; }
+
+/* ---------- 8 · Menú ---------- */
+.menu { display: grid; gap: .2rem; }
+.menu dt { margin-top: 1.1rem; font-size: .82rem; letter-spacing: .22em; text-transform: uppercase; color: var(--suave); }
+.menu dd { margin: 0; font-size: 1.4rem; line-height: 1.3; text-wrap: balance; }
+
+/* ---------- 10 · Preguntas ---------- */
+.preguntas { text-align: start; border-top: 1px dashed rgb(85 100 63 / .5); }
+.preguntas details { border-bottom: 1px dashed rgb(85 100 63 / .5); }
+.preguntas summary { min-height: 48px; padding: .85rem 2rem .85rem 0; cursor: pointer; list-style: none; position: relative; font-weight: 600; }
+.preguntas summary::-webkit-details-marker { display: none; }
+.preguntas summary::after { content: "+"; position: absolute; right: .3rem; top: .65rem; font-size: 1.5rem; line-height: 1; color: var(--olivo); transition: rotate .25s ease; }
+.preguntas details[open] summary::after { rotate: 45deg; }
+.preguntas details p { margin: 0 0 1rem; color: var(--suave); }
+
+/* ---------- 11 · Confirmación ---------- */
+.confirmar { text-align: start; display: grid; gap: 1.5rem; padding: 1.6rem 1.2rem; background: var(--lino); border: 1px dashed rgb(85 100 63 / .55); border-radius: .3rem; }
+.campo { display: flex; flex-direction: column; gap: .3rem; }
+label, legend { font-size: .9rem; letter-spacing: .14em; text-transform: uppercase; }
+.opcional { text-transform: none; letter-spacing: 0; font-style: italic; color: var(--suave); }
+input[type="text"], select, textarea { font: inherit; font-size: max(1rem, 1em); width: 100%; min-height: 48px; padding: .6rem .7rem; color: var(--tinta); background: #fffdf7; border: 1px solid #77705f; border-radius: .25rem; }
+textarea { resize: vertical; }
+fieldset { margin: 0; padding: 0; border: 0; display: grid; gap: .2rem; }
+legend { padding: 0; margin-bottom: .3rem; }
+.opcion { display: flex; align-items: center; gap: .7rem; min-height: 48px; }
+.opcion input { width: 1.4rem; height: 1.4rem; margin: 0; accent-color: var(--olivo); }
+.opcion label { text-transform: none; letter-spacing: 0; font-size: 1.2rem; padding: .6rem 0; flex: 1; }
+input:user-invalid, textarea:user-invalid { border-color: var(--coral); border-width: 2px; }
+.boton { min-height: 52px; padding: .8rem 1.2rem; border: 0; border-radius: 999px; background: var(--olivo); color: #fbf6ea; cursor: pointer; font: 600 .95rem/1.2 "Cormorant Garamond", Georgia, serif; letter-spacing: .2em; text-transform: uppercase; transition: background .15s ease-out, scale .15s ease-out; }
+.boton:hover { background: var(--tinta); }
+.boton:active { scale: .98; }
+.estado { margin: 0; min-height: 1.5em; text-align: center; font-style: italic; }
+
+/* ---------- 12 · Cierre ---------- */
+.cierre { padding-top: 3.5rem; text-align: center; }
+.cierre p { margin: 0; }
+.firma span { font-size: .8em; }
+.cierre .versal { margin-top: .6rem; }
+.cierre .jardin { position: relative; margin-top: 1.5rem; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 22%); mask-image: linear-gradient(transparent, #000 22%); }
+.cierre img { display: block; width: 100%; height: auto; }
+/* vegetación que se mece: copias de la misma imagen, recortadas en óvalo difuso sobre cada mata, que se inclinan desde su base */
+.brisa { position: absolute; inset: 0; background: url(img/cierre.webp) center / 100% 100% no-repeat; -webkit-mask-image: radial-gradient(var(--rx) var(--ry) at var(--x) var(--y), #000 50%, #0000 100%); mask-image: radial-gradient(var(--rx) var(--ry) at var(--x) var(--y), #000 50%, #0000 100%); transform-origin: var(--ox) var(--oy); pointer-events: none; }
+.brisa.b1 { --x: 8%; --y: 43%; --rx: 15%; --ry: 25%; --ox: 4%; --oy: 68%; }      /* naranjo izquierdo */
+.brisa.b2 { --x: 93%; --y: 43%; --rx: 15%; --ry: 25%; --ox: 96%; --oy: 68%; }    /* naranjo derecho */
+.brisa.b3 { --x: 9%; --y: 86%; --rx: 18%; --ry: 15%; --ox: 9%; --oy: 100%; }     /* lavanda izquierda */
+.brisa.b4 { --x: 91%; --y: 87%; --rx: 17%; --ry: 14%; --ox: 91%; --oy: 100%; }   /* lavanda derecha */
+
+/* ---------- Detalle: mariposa posada en la bienvenida (no recorre la página) ---------- */
+.posada { position: relative; }
+.mariposa { position: absolute; z-index: 1; right: .6rem; top: 2.2rem; width: 4.2rem; rotate: 18deg; pointer-events: none; }
+/* ---------- Detalle: maleta que se abre en "Dónde alojarse" (tira de 3 cuadros de maleta_tira.py, solo código) ---------- */
+.maleta { display: block; width: 46%; margin-inline: auto; aspect-ratio: 520 / 592; background: url(img/maleta-tira.webp?v=2) 0 0 / 300% 100% no-repeat; mix-blend-mode: multiply; }
+/* ---------- Detalle: golondrina que cruza "El lugar" (tira de 4 cuadros, solo código) ---------- */
+.cielo { position: relative; }
+.golondrina { position: absolute; z-index: 2; left: 0; top: -3rem; width: 6.2rem; aspect-ratio: 310 / 330; background: url(img/golondrina.webp) 0 0 / 400% 100% no-repeat; mix-blend-mode: multiply; pointer-events: none; opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* brindis: se apartan y suben un poco, se inclinan hasta tocarse dos veces y vuelven */
+  .brindis img { animation: brinda-i 5.5s ease-in-out infinite; }
+  .brindis img + img { animation-name: brinda-d; }
+  @keyframes brinda-i { 0%, 52%, 96%, 100% { transform: none; } 64% { transform: translate(-5.5%, -3%) rotate(0deg); } 71% { transform: translate(-5.5%, -3%) rotate(5.6deg); } 76% { transform: translate(-5.5%, -3%) rotate(3deg); } 81% { transform: translate(-5.5%, -3%) rotate(5.6deg); } 88% { transform: translate(-5.5%, -3%) rotate(0deg); } }
+  @keyframes brinda-d { 0%, 52%, 96%, 100% { transform: none; } 64% { transform: translate(5.5%, -3%) rotate(0deg); } 71% { transform: translate(5.5%, -3%) rotate(-5.6deg); } 76% { transform: translate(5.5%, -3%) rotate(-3deg); } 81% { transform: translate(5.5%, -3%) rotate(-5.6deg); } 88% { transform: translate(5.5%, -3%) rotate(0deg); } }
+  /* brisa en el jardín del cierre */
+  .brisa { animation: mece 3.2s ease-in-out infinite alternate; }
+  .brisa.b2 { animation-duration: 3.9s; animation-delay: -2s; }
+  .brisa.b3 { animation-name: mece-baja; animation-duration: 2s; animation-delay: -1s; }
+  .brisa.b4 { animation-name: mece-baja; animation-duration: 2.4s; animation-delay: -3s; }
+  @keyframes mece { from { transform: rotate(-.8deg); } to { transform: rotate(.9deg); } }
+  @keyframes mece-baja { from { transform: skewX(-1.6deg); } to { transform: skewX(1.8deg); } }
+
+  /* la maleta se abre, se queda abierta un rato y se cierra */
+  .maleta { animation: abre-maleta 7s step-end infinite; }
+  @keyframes abre-maleta { 0%, 100% { background-position-x: 0; } 30% { background-position-x: 50%; } 34% { background-position-x: 100%; } 82% { background-position-x: 50%; } 86% { background-position-x: 0; } }
+
+  /* solo abre y cierra las alas de vez en cuando */
+  .mariposa { animation: aleteo 5s ease-in-out infinite; }
+
+  /* la golondrina pasa una vez cada 14 s mientras la sección está a la vista */
+  .cielo.a-la-vista .golondrina { animation: bate .42s steps(4) infinite, cruza 14s linear infinite; }
+  @keyframes bate { to { background-position-x: -24.8rem; } }
+  @keyframes cruza {
+    0% { translate: -7rem 2.6rem; rotate: -10deg; opacity: 1; }
+    12% { translate: 6rem 1rem; rotate: -6deg; opacity: 1; }
+    24% { translate: 19rem .2rem; rotate: 4deg; opacity: 1; }
+    36% { translate: 32rem 1.8rem; rotate: 10deg; opacity: 1; }
+    36.1%, 100% { translate: 32rem 1.8rem; opacity: 0; }
+  }
+
+  /* las tarjetas se mueven apenas, como papel colgado o apoyado */
+  .marco-etiqueta { transform-origin: 50% 1.7rem; animation: cuelga 7s ease-in-out infinite alternate; }
+  .marco-etiqueta + .marco-etiqueta { animation-duration: 8.5s; animation-delay: -3s; }
+  @keyframes cuelga { from { rotate: -1.1deg; } to { rotate: 1.1deg; } }
+  .marco-medallon { animation: flota 6s ease-in-out infinite alternate; }
+  @keyframes flota { from { translate: 0 -.25rem; } to { translate: 0 .25rem; } }
+  .marco-entrada { animation: ladea 9s ease-in-out infinite alternate; }
+  @keyframes ladea { from { rotate: -.7deg; } to { rotate: .6deg; } }
+  @keyframes aleteo { 0%, 70%, 100% { scale: 1 1; } 76%, 88% { scale: .55 1; } 82%, 94% { scale: 1 1; } }
+
+  /* entrada suave de las piezas al asomar por la pantalla: decorativa, sin alternativa en navegadores que no la tienen */
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes asoma { from { opacity: 0; transform: translateY(2rem) scale(.96); } }
+    .entra { animation: asoma auto linear backwards; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  }
+}
+
+[hidden] { display: none !important; }
+
+/* dos alojamientos en un mismo cartón, separados por una línea hundida */
+.marco hr { width: 62%; height: 0; margin: 1.5rem auto; border: 0; border-top: 2px solid rgb(70 52 30 / .2); box-shadow: 0 2px 0 rgb(255 255 255 / .4); }
+
+/* ---------- Brindis: las dos copas del aperitivo, como piezas sueltas, chocan en su sitio ---------- */
+.brindis { display: flex; align-items: flex-start; }
+.mesa .horario .brindis { width: 38cqw; margin-block: -4cqw -3cqw; }
+.mesa.v2 .horario .brindis { width: calc(38 * var(--u)); margin-block: calc(-4 * var(--u)) calc(-3 * var(--u)); }
+.mesa .horario .brindis img { width: 49.444%; max-width: none; height: auto; margin: 0; }
+.mesa .horario .brindis img + img { width: 50.556%; }
+/* cada copa trae su fondo blanco: se multiplica, así al inclinarse no tapa a la otra copa ni al texto de debajo */
+.brindis img { mix-blend-mode: multiply; }
+.horario li > p, .horario li > h3 { position: relative; }
+.brindis img:first-child { transform-origin: 75% 68%; }
+.brindis img + img { transform-origin: 25% 68%; }
+
+/* ---------- Detalles de golondrina (golondrina_detalles.py): la misma que cruza "El lugar" ----------
+   en bajo relieve sobre los cartones (clase ave) y, sin colores, posada en algunos fondos (como la mariposa) */
+.marco.ave::before { background: var(--ojal), var(--luz), url(golondrina-relieve.webp) var(--ave-pos, right 2.1rem bottom 1.9rem) / var(--ave-ancho, 5.2rem) auto no-repeat, url(carton.webp) center top / 15rem auto, var(--f); background-blend-mode: normal, normal, hard-light, multiply, normal; }
+.marco-medallon.ave { --ave-pos: center bottom 2rem; --ave-ancho: 5.6rem; padding-bottom: 7rem; }
+.marco-etiqueta.ave { padding-bottom: 5.4rem; }
+.con-ave { position: relative; }
+/* regla: no dos dibujos pálidos del mismo tipo juntos; si la sección ya lleva la golondrina al lado del título, el título va sin laurel */
+.sin-laurel h2::after { content: none; }
+.ave-palida { position: absolute; z-index: 0; width: 6.4rem; height: auto; mix-blend-mode: multiply; opacity: .85; pointer-events: none; }
+.ave-palida.a { left: .9rem; top: 1.6rem; rotate: -8deg; }
+.ave-palida.b { right: 1rem; bottom: .3rem; width: 5rem; scale: -1 1; rotate: 6deg; }
+
+/* ---------- V2 · Portada con la jornada en la hacienda: cuatro fases guiadas por el sol y la luna (jornada.js) ---------- */
+.jornada { position: absolute; inset: 0; opacity: 0; --x: 16cqw; --f2: 0; --f3: 0; --f4: 0; --ocaso: 0; --sol: 1; --luna: 0; }
+[data-estado="abierta"] .jornada { opacity: 1; transition: opacity .9s ease; }
+/* Encuadre único, sin desplazamientos: el cartel, el vídeo, su último cuadro y las cuatro fases comparten la misma caja (--yb),
+   la que deja a la vista las tres zonas. La ilustración mide 1200 x 2795 y el vídeo es su recorte superior a 1440 x 3120 (2,16667);
+   las zonas acaban al 92 % del alto. En pantallas bajas la apertura queda algo más arriba que centrada. */
+.escena:has(.jornada) > *, .escena:has(.jornada) .abrir > * { --s: max(100cqw, 100cqh / 2.16667); --ya: calc((100cqh - 2.16667 * var(--s)) / 2); --yb: min(var(--ya), calc(100cqh - 2.1428 * var(--s))); }
+.jornada { --hz: calc(var(--yb) + .78 * var(--s)); --y: calc(var(--hz) - var(--alt, 1.5cqh)); }
+.fase { position: absolute; left: calc((100cqw - var(--s)) / 2); top: var(--yb); width: var(--s); height: auto; max-width: none; }
+.escena:has(.jornada) :is(.final, video, .cartel) { inset: auto; left: calc((100cqw - var(--s)) / 2); top: var(--yb); width: var(--s); height: calc(2.16667 * var(--s)); object-fit: fill; }
+.escena:has(.jornada) .pista { top: calc(77.5cqh + var(--yb) - var(--ya)); }
+.fase.f2 { opacity: var(--f2); } .fase.f3 { opacity: var(--f3); } .fase.f4 { opacity: var(--f4); }
+/* El sol y la luna viven en una capa que ocupa la misma caja que la ilustración y está recortada por el perfil del cielo
+   (polígono sacado de la propia ilustración: cerros y horizonte del mar), así pasan por detrás. Es un recorte por código,
+   no una imagen de máscara: las máscaras con imagen no cargan al abrir el archivo suelto (file://). */
+.firmamento { position: absolute; left: calc((100cqw - var(--s)) / 2); top: var(--yb); width: var(--s); height: calc(2.32917 * var(--s)); pointer-events: none; clip-path: polygon(0 0, 100% 0, 100.00% 35.78%, 98.75% 35.78%, 97.41% 35.78%, 96.08% 35.78%, 94.75% 35.78%, 93.41% 35.78%, 92.08% 35.78%, 90.74% 35.74%, 89.41% 35.74%, 88.07% 35.74%, 86.74% 35.74%, 85.40% 35.74%, 84.07% 35.74%, 82.74% 35.74%, 81.40% 35.74%, 80.07% 35.74%, 78.73% 35.78%, 77.40% 35.78%, 76.06% 35.78%, 74.73% 35.78%, 73.39% 35.74%, 72.06% 35.64%, 70.73% 35.56%, 69.39% 35.46%, 68.06% 35.38%, 66.72% 35.35%, 65.39% 35.24%, 64.05% 35.21%, 62.72% 35.13%, 61.38% 34.96%, 60.05% 34.88%, 58.72% 34.74%, 57.38% 34.67%, 56.05% 34.70%, 54.71% 34.78%, 53.38% 34.78%, 52.04% 34.78%, 50.71% 34.81%, 49.37% 34.78%, 48.04% 34.78%, 46.71% 34.74%, 45.37% 34.70%, 44.04% 34.63%, 42.70% 34.53%, 41.37% 34.38%, 40.03% 34.28%, 38.70% 34.24%, 37.36% 34.10%, 36.03% 34.03%, 34.70% 33.95%, 33.36% 33.85%, 32.03% 33.74%, 30.69% 33.60%, 29.36% 33.49%, 28.02% 33.45%, 26.69% 33.45%, 25.35% 33.52%, 24.02% 33.56%, 22.69% 33.60%, 21.35% 33.56%, 20.02% 33.45%, 18.68% 33.35%, 17.35% 33.35%, 16.01% 33.31%, 14.68% 33.27%, 13.34% 33.24%, 12.01% 33.13%, 10.68% 33.02%, 9.34% 32.95%, 8.01% 32.77%, 6.67% 32.70%, 5.34% 32.74%, 4.00% 32.84%, 2.67% 32.88%, 1.33% 32.84%, 0.00% 32.84%); }
+.firmamento svg { position: absolute; left: 0; top: 0; width: max(44cqw, 8rem); aspect-ratio: 1; }
+.firmamento .sol { translate: calc(var(--x) - (100cqw - var(--s)) / 2 - 50%) calc(.78 * var(--s) - var(--alt-s, -1.5cqh) - 50%); opacity: var(--sol); }
+.firmamento .luna { translate: calc(var(--x) - (100cqw - var(--s)) / 2 - 50%) calc(.78 * var(--s) - var(--alt-l, 0cqh) - 50%); opacity: var(--luna); }
+.firmamento .ocaso { opacity: var(--ocaso); }
+/* asa invisible para agarrar y mover: sigue al astro que toca */
+.astro { position: absolute; left: 0; top: 0; width: max(17cqw, 3.4rem); aspect-ratio: 1; translate: calc(var(--x) - 50%) calc(var(--y) - 50%); cursor: grab; touch-action: pan-y; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; border-radius: 50%; }
+.astro:active { cursor: grabbing; }
+.astro:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.pista-astro { position: absolute; left: 50%; top: 104%; translate: -50% 0; white-space: nowrap; font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; opacity: 0; transition: opacity .8s ease; pointer-events: none; }
+.jornada[data-libre] .pista-astro { opacity: .8; }
+.jornada[data-tocado] .pista-astro { opacity: 0; }
+/* de noche los textos pasan a claro */
+.escena:has(.jornada) :is(.portada, .desliza, .astro) { color: color-mix(in oklab, var(--tinta), #fbf6ea calc(var(--noche, 0) * 100%)); }
+.escena:has(.jornada) .portada { top: 4.5cqh; text-shadow: 0 0 1.2rem rgb(20 28 50 / calc(var(--noche, 0) * .6)); pointer-events: none; }
+.escena:has(.jornada) .desliza { text-shadow: 0 0 .5rem rgb(251 246 234 / calc(1 - var(--noche, 0))), 0 0 .2rem rgb(251 246 234 / calc(1 - var(--noche, 0))); }
