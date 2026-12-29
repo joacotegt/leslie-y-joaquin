@@ -34,7 +34,7 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
 .escena:not([data-estado="cerrada"]) .abrir { opacity: 0; pointer-events: none; }
 
 /* La hoja intermedia: lino liso donde se borda la invitación; se detiene para leerla y sube */
-.hoja { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; padding: 0; border: 0; background: #d6d0c3 url(img/hoja.webp) center / cover; cursor: pointer; visibility: hidden; box-shadow: 0 1px 0 #f3eee2, 0 4px 5px rgb(var(--som) / .34), 0 14px 26px rgb(var(--som) / .30); }
+.hoja { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; padding: 0; border: 0; background: #d7d2c5 url(img/hoja.webp) center / cover; cursor: pointer; visibility: hidden; box-shadow: 0 1px 0 #f3eee2, 0 4px 5px rgb(var(--som) / .34), 0 14px 26px rgb(var(--som) / .30); }
 [data-estado="leyendo"] .hoja, [data-estado="levantando"] .hoja { visibility: visible; }
 [data-estado="levantando"] .hoja { translate: 0 -106%; transition: translate 1.35s cubic-bezier(.62, .02, .3, 1); pointer-events: none; }
 .hoja .marco { display: grid; align-content: center; justify-items: center; gap: 5cqi; padding: 12cqi 9cqi; text-align: center; }
@@ -143,8 +143,8 @@ section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; justi
 .copas.brinda img:first-child { animation: brindaI .9s ease-in-out 2; } .copas.brinda .der { animation: brindaD .9s ease-in-out 2; }
 @keyframes brindaI { 45% { rotate: 5deg; translate: .3rem 0; } } @keyframes brindaD { 45% { rotate: -5deg; translate: -.3rem 0; } }
 @media (prefers-reduced-motion: no-preference) {
-  .visto .toca { animation: toca 1.5s ease-in-out .5s 4; transform-origin: 50% 90%; } .visto .cuelga { animation: cuelga 2.6s ease-in-out .3s 3; transform-origin: 50% 4%; }
-  @keyframes toca { 25% { rotate: -4deg; } 75% { rotate: 4deg; } } @keyframes cuelga { 25% { rotate: 6deg; } 75% { rotate: -6deg; } }
+  .visto .cuelga { animation: cuelga 2.6s ease-in-out .3s 3; transform-origin: 50% 4%; }
+  @keyframes cuelga { 25% { rotate: 6deg; } 75% { rotate: -6deg; } }
 }
 
 /* abanico en tres cuadros */
@@ -174,15 +174,14 @@ details { border-block-end: 1.5px dashed rgb(var(--som) / .38); } details:first-
 summary { min-block-size: 3.4rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; cursor: pointer; font-size: 1.22rem; list-style: none; } summary::-webkit-details-marker { display: none; }
 summary::after { content: ""; flex: none; inline-size: .95rem; block-size: .95rem; background: linear-gradient(var(--salvia) 0 0) center / 100% 2px no-repeat, linear-gradient(var(--salvia) 0 0) center / 2px 100% no-repeat; transition: rotate .3s; } details[open] summary::after { rotate: 45deg; }
 details p { padding: 0 2rem 1.1rem 0; color: var(--suave); }
-.vuela { position: relative; inline-size: 100vw; margin-inline: calc(50% - 50vw); block-size: 9rem; margin-block: -2rem -3rem; overflow: clip; overflow-clip-margin: 30px; pointer-events: none; }
-.mariposa { position: absolute; inline-size: 6.4rem; inset-block-start: 1.5rem; inset-inline-start: calc(50% - 3.2rem); display: flex; }
-.mariposa span { inline-size: 50%; overflow: clip; } .mariposa img { inline-size: 6.4rem; max-inline-size: none; } .mariposa .d img { margin-inline-start: -3.2rem; }
-.mariposa .i { transform-origin: 100% 50%; } .mariposa .d { transform-origin: 0 50%; }
+.vuela { position: relative; inline-size: 100vw; margin-inline: calc(50% - 50vw); block-size: 9rem; margin-block: -2rem -3rem; overflow: clip visible; pointer-events: none; }
+/* tres posturas de Canva (ilustraciones/mariposa_v2.py): abiertas, a medio subir y arriba; saltan de una a otra, como el abanico */
+.mariposa { --a: 7.2rem; position: absolute; inline-size: var(--a); aspect-ratio: 400 / 295; inset-block-start: 0; inset-inline-start: calc(50% - var(--a) / 2); background: url(img/mariposa-3.webp) 0 0 / 300% 100% no-repeat; }
 @media (prefers-reduced-motion: no-preference) {
-  .mov .mariposa { visibility: hidden; } .mov .volando .mariposa { visibility: visible; animation: vuelo 6.5s cubic-bezier(.4, .2, .4, 1) both; }
-  .volando .mariposa .i, .volando .mariposa .d { animation: aletea .34s ease-in-out 19 alternate; }
-  @keyframes aletea { to { scale: .22 1; } }
-  @keyframes vuelo { 0% { translate: calc(-50vw - 5rem) 3.2rem; rotate: 28deg; } 22% { translate: -28vw -1.2rem; rotate: 50deg; } 45% { translate: 4vw 3.4rem; rotate: 62deg; } 68% { translate: 24vw -.8rem; rotate: 10deg; } 84% { translate: 12vw .9rem; rotate: -24deg; } 100% { translate: 0 0; rotate: -8deg; } }
+  .mov .mariposa { visibility: hidden; } .mov .volando .mariposa { visibility: visible; }
+  .mov .volando .mariposa { animation: vuelo 6.5s cubic-bezier(.4, .2, .4, 1) both, aletea .72s step-end 9; }
+  @keyframes aletea { 0% { background-position-x: 0; } 28% { background-position-x: 50%; } 50% { background-position-x: 100%; } 78% { background-position-x: 50%; } 100% { background-position-x: 0; } }
+  @keyframes vuelo { 0% { translate: calc(-50vw - 5rem) 3.2rem; rotate: 20deg; } 22% { translate: -28vw -1.2rem; rotate: 30deg; } 45% { translate: 4vw 3.4rem; rotate: 34deg; } 68% { translate: 24vw -.8rem; rotate: 10deg; } 84% { translate: 12vw .9rem; rotate: -16deg; } 100% { translate: 0 0; rotate: -8deg; } }
 }
 
 /* respuesta */
@@ -218,5 +217,6 @@ form .boton { justify-self: center; }
 .parche .borda { font-size: clamp(2.45rem, 12.8vw, 3.3rem); } .parche .abanico { inline-size: min(100%, 15rem); }
 @media (max-width: 23rem) { .parche { padding-inline: 2.1rem; } .parche .t { font-size: 1.08rem; } .bolsillo .nota { font-size: .94rem; } .bolsillo .nota .frase { font-size: 1.02rem; } .bolsillo .nota .versal { font-size: .64rem; letter-spacing: .08em; } }
 /* tercera vuelta de Joaquín: las dos agujas son las de la versión 1; flor sin color en el paño de los nombres */
-.hoja .ramita { inline-size: 17cqi; block-size: auto; rotate: 6deg; margin-block-end: 1cqi; opacity: 0; } [data-estado="leyendo"] .hoja .ramita, [data-estado="levantando"] .hoja .ramita { opacity: 1; transition: opacity 1.2s ease-out; }
-@media (max-aspect-ratio: 1) and (max-height: 720px) { .hoja .ramita { inline-size: 14cqi; } }
+.hoja .ramita { inline-size: 32cqi; block-size: auto; rotate: 6deg; margin-block-end: 1cqi; opacity: 0; } [data-estado="leyendo"] .hoja .ramita, [data-estado="levantando"] .hoja .ramita { opacity: 1; transition: opacity 1.2s ease-out; }
+@media (max-aspect-ratio: 1) and (max-height: 720px) { .hoja .ramita { inline-size: 28cqi; } }
+.hoja .ramita { filter: brightness(1.02) contrast(.95) drop-shadow(.8px 1.2px .7px rgb(var(--som) / .62)) drop-shadow(2px 4px 4px rgb(var(--som) / .30)); }   /* blanca sobre el paño aclarado */
