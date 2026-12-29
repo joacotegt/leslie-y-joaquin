@@ -65,7 +65,7 @@
   function pon(c, i, sangre = true) {
     const [x, y, w, h] = caja(sangre); c.drawImage(i, x, y, w, h);
     if (y > .5) for (const s of [0, 1]) { c.save(); c.beginPath(); c.rect(0, s ? y + h - .5 : 0, c.canvas.width, y + 1); c.clip(); c.translate(0, s ? 2 * (y + h) - .5 : 2 * y + .5); c.scale(1, -1); c.drawImage(i, x, y, w, h); c.restore(); }
-    if (x > .5) LADOS.forEach((l, s) => { if (!l.naturalWidth) return; const a = w * l.naturalWidth / 1080, f = w * .012; c.drawImage(l, s ? x + w - f : x + f - a, y, a, h); });
+    if (x > .5) LADOS.forEach((l, s) => { if (!l.naturalWidth) return; const a = w * l.naturalWidth / 1080, f = w * .018; c.drawImage(l, s ? x + w - f : x + f - a, y, a, h); });
   }
   function mapa() {
     const w = mascara.width, h = mascara.height, m = document.createElement('canvas'); m.width = w; m.height = h; const c = m.getContext('2d', { willReadFrequently: true }); c.drawImage($('#i-mapa'), 0, 0);
@@ -90,18 +90,21 @@
   }
   /* El color entra a toques: una aguja con hebra da la puntada donde toca coser; el rótulo sale solo la primera vez */
   const nudo = $('.nudo'), TRAMOS = () => [[.5, 3.2], [3.2, 5.9], [5.9, TOTAL()]]; let zona = 0;
-  function espera_toque(z) { zona = z; nudo.dataset.z = z; nudo.setAttribute('aria-label', 'Stitch in colour: ' + NOMBRES[z]); estado('esperando'); }
+  /* en pantallas bajas la portada no cabe entera: se lleva a la vista lo que toca */
+  const asoma = e => { const r = e.getBoundingClientRect(); if (esc.offsetHeight > innerHeight + 2 && (r.top < 8 || r.bottom > innerHeight - 8)) e.scrollIntoView({ block: 'center', behavior: quieto.matches ? 'auto' : 'smooth' }); };
+  function espera_toque(z) { zona = z; setTimeout(asoma, 0, nudo); nudo.dataset.z = z; nudo.setAttribute('aria-label', 'Stitch in colour: ' + NOMBRES[z]); estado('esperando'); }
   function puntada() {
     if (esc.dataset.estado !== 'esperando') return; const foco = document.activeElement === nudo, [de, a] = TRAMOS()[zona], t0 = performance.now(); cancelAnimationFrame(cuadro); estado('cosiendo'); aviso.textContent = NOMBRES[zona];
     const paso = t => { seg = quieto.matches ? a : Math.min(de + Math.max(t - t0, 0) / 1000, a); cose();
-      if (seg < a) cuadro = requestAnimationFrame(paso); else if (zona < 2) { espera_toque(zona + 1); if (foco) nudo.focus({ preventScroll: true }); } else { seg = 99; cose(); estado('cosido'); aviso.textContent = 'The garden is finished.'; } };
+      if (seg < a) cuadro = requestAnimationFrame(paso); else if (zona < 2) { espera_toque(zona + 1); if (foco) nudo.focus({ preventScroll: true }); } else { seg = 99; cose(); estado('cosido'); aviso.textContent = 'The garden is finished.'; if (foco) otra.focus({ preventScroll: true }); asoma(otra); } };
     cuadro = requestAnimationFrame(paso);
   }
   nudo.addEventListener('click', puntada);
   async function lee() {
     const v = ++vuelta; estado('leyendo'); seg = 0; viste(); await espera(60); if (v !== vuelta) return; if (orden) cose(); hoja.focus({ preventScroll: true });
     aviso.textContent = hoja.innerText.replace(/\s+/g, ' ');
-    await espera(250); $('.pespunte', hoja)._cose?.(); $('.borda', hoja).classList.add('cose');
+    await espera(250); $('.pespunte', hoja)._cose?.(); $('.borda', hoja).classList.add('cose'); asoma($('.nombres', hoja));
+    await espera(quieto.matches ? 1200 : 2800); if (v === vuelta && esc.dataset.estado === 'leyendo') asoma($('.sigue', hoja));
   }
   async function levanta() {
     if (esc.dataset.estado !== 'leyendo') return; const v = ++vuelta; await listas; if (v !== vuelta) return; cose(); estado('levantando'); abrePuerta(); await espera(quieto.matches ? 0 : 1300); if (v === vuelta) { espera_toque(0); nudo.focus({ preventScroll: true }); }
@@ -115,7 +118,7 @@
   const acaba = () => { if (esc.dataset.estado === 'abriendo') lee(); };
   abrir.addEventListener('click', abre); video.addEventListener('ended', acaba); video.addEventListener('error', acaba); hoja.addEventListener('click', levanta);
   otra.addEventListener('click', () => {
-    ++vuelta; cancelAnimationFrame(cuadro); $('.borda', hoja).classList.remove('cose'); const p = $('.pespunte', hoja); delete p.dataset.ya; delete p.dataset.m; estado('cerrada'); aviso.textContent = ''; abrir.focus({ preventScroll: true });
+    ++vuelta; cancelAnimationFrame(cuadro); $('.borda', hoja).classList.remove('cose'); const p = $('.pespunte', hoja); delete p.dataset.ya; delete p.dataset.m; estado('cerrada'); aviso.textContent = ''; abrir.focus({ preventScroll: true }); asoma($('.pista'));
     if (quieto.matches) return pinta(); const t0 = performance.now(), paso = t => { if (esc.dataset.estado !== 'cerrada') return; const u = suave((t - t0) / 450); cose(); cx.globalAlpha = u; pon(cx, im.carta); cx.globalAlpha = 1; if (u < 1) cuadro = requestAnimationFrame(paso); else seg = 0; }; cuadro = requestAnimationFrame(paso);
   });
   const lista = i => i.complete && i.naturalWidth ? Promise.resolve() : i.decode();
@@ -163,9 +166,14 @@
 
   /* —— Copas, abanico, bolsillo, flor —— */
   const copas = $('.copas'), brinda = () => { copas.classList.remove('brinda'); void copas.offsetWidth; copas.classList.add('brinda'); }; copas.addEventListener('click', brinda); copas.closest('.sube').addEventListener('visto', () => setTimeout(brinda, 900));
-  const ab = $('.abanico'); let abn = 0; const mueve = async (a) => { const n = ++abn; for (const f of a) { if (n !== abn) return; ab.dataset.f = f; ab.setAttribute('aria-pressed', f === 3); await espera(170); } };
-  ab.addEventListener('click', () => mueve(ab.dataset.f === '3' ? [2, 1] : [2, 3])); ab.closest('.sube').addEventListener('visto', () => { if (quieto.matches) return mueve([3]); setTimeout(() => mueve([1, 2, 3, 3, 2, 3, 2, 3]), 700); });
-  const bo = $('.bolsillo'); bo.addEventListener('click', () => { const a = bo.getAttribute('aria-expanded') !== 'true'; bo.setAttribute('aria-expanded', a); $('.b-aviso').textContent = a ? 'Tap to put it back' : 'Undo the button'; });
+  /* El abanico se abre, se queda abierto segundo y medio, se cierra y vuelve a empezar mientras está en pantalla. Un toque lo para o lo sigue */
+  const ab = $('.abanico'); let abn = 0, abPausa = quieto.matches, abVe = false; const pose = f => { ab.dataset.f = f; };
+  const abanica = async () => { const n = ++abn, sigue = async (f, ms) => { if (n !== abn) return false; pose(f); await espera(ms); return n === abn; };
+    while (abVe && !abPausa) { if (!(await sigue(1, 900) && await sigue(2, 240) && await sigue(3, 1500) && await sigue(2, 240))) return; } };
+  const abEstado = () => { ab.setAttribute('aria-label', abPausa ? 'Move the fan' : 'Stop the fan'); if (abVe && !abPausa) abanica(); else { ++abn; if (abPausa) pose(3); } };
+  ab.addEventListener('click', () => { abPausa = !abPausa; abEstado(); }); new IntersectionObserver(v => { abVe = v[v.length - 1].isIntersecting; abEstado(); }, { threshold: .6 }).observe(ab);
+  /* El sobre se abre solo al llegar; su sitio está reservado desde el principio, así que nada se mueve alrededor */
+  const bo = $('.bolsillo'), ojoBo = new IntersectionObserver(v => { if (v.some(x => x.isIntersecting)) { ojoBo.disconnect(); setTimeout(() => bo.classList.add('abierto'), 950); } }, { threshold: .85 }); ojoBo.observe(bo);
   const fl = $('.flor'), si = $('#si'), no = $('#no'), florece = v => fl.setAttribute('aria-pressed', v); fl.addEventListener('click', () => { const v = fl.getAttribute('aria-pressed') !== 'true'; florece(v); si.checked = v; }); [si, no].forEach(i => i.addEventListener('change', () => florece(si.checked)));
 
   /* —— Respuesta: en la muestra no se envía a ninguna parte —— */

@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="fuentes.css">
 <link rel="stylesheet" href="carta.css">
 <script>document.documentElement.classList.add('mov');/* si carta.js no arranca, la carta queda fija y a la vista */setTimeout(function(){if(!window.__listo){document.documentElement.classList.remove('mov','puerta')}},4000)</script>
-<noscript><style>.escena{background:#d6d0c3 url(img/bordado.webp) center/contain no-repeat}.abrir,.hoja,.lienzo,.rasca canvas,.solapa,.reloj,.dias,.dias-r{display:none!important}.bolsillo{margin-block-start:9.5rem!important}.bolsillo .nota{translate:0 -72%}.bolsillo .nota>*{visibility:visible!important}</style></noscript>
+<noscript><style>.escena{background:#d6d0c3 url(img/bordado.webp) center/contain no-repeat}.abrir,.hoja,.lienzo,.rasca canvas,.solapa,.reloj,.dias,.dias-r{display:none!important}.bolsillo .nota{translate:0 -55%}.bolsillo .nota>*{opacity:1!important}.bolsillo .dorso{rotate:x 0deg!important;visibility:visible!important}</style></noscript>
 </head>
 <body>
 <header class="portada">
@@ -65,17 +65,17 @@
     <h2 class="sube" id="h-dia"><span class="borda">The day</span></h2>
     <ol class="horas">
       <li class="sube"><img class="g2 hilo" src="img/arco.webp" alt="" width="438" height="514"><div><p class="hora">16:00</p><p>Ceremony<br><span class="suave">under the jasmine arch</span></p></div></li>
-      <li class="sube"><button class="copas" type="button" aria-label="Clink the glasses"><img class="hilo" src="img/copa.webp" alt="" width="316" height="438"><img class="hilo der" src="img/copa.webp" alt="" width="316" height="438"></button><div><p class="hora">17:30</p><p>Drinks<br><span class="suave">by the pavilion</span></p></div></li>
+      <li class="sube"><button class="copas" type="button" aria-label="Clink the glasses"><img class="hilo" src="img/copa.webp" alt="" width="457" height="640"><img class="hilo der" src="img/copa.webp" alt="" width="457" height="640"></button><div><p class="hora">17:30</p><p>Drinks<br><span class="suave">by the pavilion</span></p></div></li>
       <li class="sube"><img class="g2 hilo" src="img/plato.webp" alt="" width="566" height="434"><div><p class="hora">19:30</p><p>Dinner<br><span class="suave">at the long table</span></p></div></li>
       <li class="sube"><img class="g2 alto hilo toca" src="img/guitarra.webp" alt="" width="346" height="618"><div><p class="hora">22:30</p><p>Dancing<br><span class="suave">on the threshing floor</span></p></div></li>
-      <li class="sube"><img class="g2 alto hilo cuelga" src="img/farol.webp" alt="" width="369" height="546"><div><p class="hora">02:00</p><p>Last lantern<br><span class="suave">and the coach home</span></p></div></li>
+      <li class="sube"><img class="g2 alto hilo cuelga" src="img/farol.webp" alt="" width="489" height="700"><div><p class="hora">02:00</p><p>Last lantern<br><span class="suave">and the coach home</span></p></div></li>
     </ol>
     <img class="mesa sube" src="img/mesa.webp" alt="A long embroidered table laid for dinner, with a garland of jasmine down the middle" width="1200" height="2133" loading="lazy">
   </section>
 
   <section aria-labelledby="h-lugar">
     <div class="parche sube"><span class="pespunte"></span>
-      <img class="g1 hilo" src="img/quinta.webp" alt="A white quinta with blue shutters and vineyard terraces behind it" width="1013" height="561" loading="lazy">
+      <img class="g1 hilo" src="img/quinta.webp" alt="A white quinta with blue shutters and vineyard terraces behind it" width="1100" height="618" loading="lazy">
       <h2 id="h-lugar"><span class="borda">The place</span></h2>
       <p class="t suave">Quinta do Jasmim, a white house among the terraces of the Douro valley, two hours by train from Porto. The last stretch follows the river; sit on the right.</p>
       <a class="boton" href="https://www.google.com/maps/search/?api=1&amp;query=Douro+Valley+Portugal" target="_blank" rel="noopener">See the map</a>
@@ -90,14 +90,14 @@
 
   <section aria-labelledby="h-vestir">
     <div class="parche sube"><span class="pespunte"></span>
-      <button class="abanico" type="button" data-f="1" aria-pressed="false" aria-label="Open and close the fan"><img class="f1 hilo" src="img/abanico-1.webp" alt="" width="181" height="613"><img class="f2 hilo" src="img/abanico-2.webp" alt="" width="620" height="467"><img class="f3 hilo" src="img/abanico-3.webp" alt="" width="792" height="522"></button>
+      <button class="abanico" type="button" data-f="1" aria-label="Stop the fan"><img class="f1 hilo" src="img/abanico-1.webp" alt="" width="181" height="613"><img class="f2 hilo" src="img/abanico-2.webp" alt="" width="620" height="467"><img class="f3 hilo" src="img/abanico-3.webp" alt="" width="792" height="522"></button>
       <h2 id="h-vestir"><span class="borda" data-hilo="#b9786f">What to wear</span></h2>
       <p class="t suave">Garden formal, in light cloth and soft colours. June is warm in the valley: bring a fan, and flat shoes for the gravel.</p>
     </div>
   </section>
 
   <section aria-labelledby="h-menu">
-    <img class="g2 hilo sube" src="img/cesta.webp" alt="" width="457" height="489" style="inline-size:10rem">
+    <img class="g2 hilo sube" src="img/cesta.webp" alt="" width="603" height="620" style="inline-size:10rem">
     <h2 class="sube" id="h-menu"><span class="borda" data-hilo="#6f7f5e">The menu</span></h2>
     <p class="t suave sube">Bread from the village oven, grilled river fish, slow lamb, and the wine that grows outside the window. Tell us about allergies in your reply.</p>
   </section>
@@ -105,18 +105,17 @@
   <section aria-labelledby="h-regalos">
     <h2 class="sube" id="h-regalos"><span class="borda">Gifts</span></h2>
     <p class="t suave sube">Your company is the gift.</p>
-    <button class="bolsillo sube" type="button" aria-expanded="false" aria-describedby="b-aviso">
+    <div class="bolsillo sube">
       <img class="dorso" src="img/bolsillo-dorso.webp" alt="" width="846" height="378"><img class="dentro" src="img/bolsillo-dentro.webp" alt="" width="846" height="611">
       <span class="nota"><span class="frase" style="font-size:1.15rem">Should you wish to add to it,</span><span>help us plant our first row of vines</span><span class="versal" style="font-size:.72rem;letter-spacing:.14em">Account details go here</span></span>
       <img class="frente" src="img/bolsillo-frente.webp" alt="" width="846" height="611"><img class="solapa" src="img/bolsillo-solapa.webp" alt="" width="846" height="431">
-    </button>
-    <p class="suave b-aviso" id="b-aviso" style="font-style:italic">Undo the button</p>
+    </div>
   </section>
 
   <div class="vuela" aria-hidden="true"><span class="mariposa hilo"><span class="i"><img src="img/mariposa.webp" alt="" width="448" height="306"></span><span class="d"><img src="img/mariposa.webp" alt="" width="448" height="306"></span></span></div>
 
   <section aria-labelledby="h-preguntas">
-    <img class="g1 hilo sube" src="img/banco.webp" alt="" width="680" height="562" loading="lazy" style="inline-size:17rem">
+    <img class="g1 hilo sube" src="img/banco.webp" alt="" width="800" height="662" loading="lazy" style="inline-size:17rem">
     <h2 class="sube" id="h-preguntas"><span class="borda">Questions</span></h2>
     <div class="preguntas sube">
       <details><summary>Can we bring the children?</summary><p>Of course. They will have their own table, and a garden to run in.</p></details>
