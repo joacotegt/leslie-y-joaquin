@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="fuentes.css">
 <link rel="stylesheet" href="carta.css">
 <script>document.documentElement.classList.add('mov');/* si carta.js no arranca, la carta queda fija y a la vista */setTimeout(function(){if(!window.__listo){document.documentElement.classList.remove('mov','puerta')}},4000)</script>
-<noscript><style>.escena{background:#d6d0c3 url(img/bordado.webp) center/contain no-repeat}.abrir,.hoja,.lienzo,.rasca canvas,.solapa,.reloj,.dias,.dias-r{display:none!important}.bolsillo .nota{translate:0 -80%}.bolsillo .dorso{visibility:visible!important;rotate:none!important}.cruce .hebra2{background:url(img/hebra.webp) 0 50%/42px 18.9px repeat-x}</style></noscript>
+<noscript><style>.escena{background:#d6d0c3 url(img/bordado.webp) center/contain no-repeat}.abrir,.hoja,.lienzo,.rasca canvas,.solapa,.reloj,.dias,.dias-r{display:none!important}.bolsillo .nota{translate:0 -80%}.bolsillo .dorso{visibility:visible!important;rotate:none!important}</style></noscript>
 </head>
 <body>
 <header class="portada">
@@ -19,9 +19,10 @@
     <video src="img/apertura.mp4" muted playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
     <div class="fuentes-img" aria-hidden="true"><img id="i-carta" src="img/carta-cerrada.webp" alt="" fetchpriority="high"><img id="i-blanca" src="img/blanca.webp" alt=""><img id="i-color" src="img/color.webp" alt=""><img id="i-izq" src="img/lado-izq.webp" alt=""><img id="i-der" src="img/lado-der.webp" alt=""><img id="i-lino" src="img/lino.webp" alt=""><img id="i-mapa" alt=""></div>
     <button class="abrir" type="button"><span class="marco"><span class="etiqueta pista">Tap the button to open</span></span></button>
-    <div class="marco"><button class="otra" type="button"><span class="etiqueta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4.5v4.2h4.2"/></svg>Replay</span></button><button class="nudo" type="button" data-z="0"><span class="aguja3" aria-hidden="true"><img src="img/aguja-1.webp" alt="" width="900" height="660"><img src="img/aguja-2.webp" alt="" width="900" height="660"><img src="img/aguja-3.webp" alt="" width="900" height="660"></span><span class="etiqueta">Tap to stitch</span></button><span class="baja" aria-hidden="true">Scroll down</span></div>
+    <div class="marco"><button class="otra" type="button"><span class="etiqueta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4.5v4.2h4.2"/></svg>Replay</span></button><button class="nudo" type="button" data-z="0"><span class="aguja3" aria-hidden="true"><img src="img/puntada-1.webp" alt="" width="665" height="203"><img src="img/puntada-2.webp" alt="" width="665" height="203"><img src="img/puntada-3.webp" alt="" width="665" height="203"></span><span class="etiqueta">Tap to stitch</span></button><span class="baja" aria-hidden="true">Scroll down</span></div>
     <button class="hoja" type="button" aria-label="Continue to the garden"><span class="marco">
       <span class="pespunte" data-dur="2.2"></span>
+      <img class="ramita hilo" src="img/flor-hoja.webp" alt="" width="293" height="556">
       <span class="linea1">Together with their families</span>
       <span class="nombres borda" data-hilo="#5d7996">Clara &amp; Arthur</span>
       <span class="linea3">invite you to spend a day<br>with them among the vines</span>
@@ -52,7 +53,7 @@
     <p class="frase sube">Saturday, 12 June 2027</p>
   </section>
 
-  <div class="cruce" aria-hidden="true"><span class="hebra2"></span><img class="ag" src="img/aguja-cruce.webp" alt="" width="335" height="660"></div>
+  <div class="cruce" aria-hidden="true"><svg></svg><img class="ag hilo" src="img/aguja.webp" alt="" width="548" height="46"></div>
 
   <section aria-labelledby="h-rasca">
     <h2 class="sube" id="h-rasca"><span class="borda" data-hilo="#6f7f5e">Scratch and discover</span></h2>

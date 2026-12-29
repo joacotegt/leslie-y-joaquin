@@ -49,7 +49,7 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
 
 /* Etiquetas de tela cosidas: «Replay» y «Scroll down» */
 .etiqueta { position: relative; display: inline-flex; align-items: center; gap: .4em; padding: .42em 1em .46em; white-space: nowrap; font: italic 500 clamp(.86rem, 3.7cqi, 1rem)/1.15 var(--texto); color: var(--tinta);
-  background: var(--parche) url(img/parche.webp) 20px 40px / 220px; border-radius: 2px; box-shadow: inset .5px .5px 0 #fff, 1px 1px 0 rgb(var(--som) / .30), 2px 3px 4px rgb(var(--som) / .34), 4px 7px 11px rgb(var(--som) / .16); }
+  background: var(--parche) url(img/etiqueta.webp) 20px 40px / 300px; border-radius: 2px; box-shadow: inset .5px .5px 0 #fff, 1px 1px 0 rgb(var(--som) / .30), 2px 3px 4px rgb(var(--som) / .34), 4px 7px 11px rgb(var(--som) / .16); }
 .etiqueta::before { content: ""; position: absolute; inset: 3px; border: 1px dashed rgb(var(--som) / .42); border-radius: 1px; }
 .etiqueta svg { inline-size: .95em; block-size: .95em; }
 .otra, .baja { position: absolute; opacity: 0; visibility: hidden; }
@@ -120,6 +120,8 @@ section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; justi
 
 /* cruce: la aguja deja su pespunte entre dos secciones */
 .cruce { position: relative; inline-size: 100vw; margin-inline: calc(50% - 50vw); block-size: 7.5rem; margin-block: -1.4rem; overflow: clip; overflow-clip-margin: 20px; }
+.cruce svg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; }
+.cruce .ag { position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: 11rem; transform-origin: 3% 50%; visibility: hidden; }
 
 /* rasca */
 .rasca { position: relative; inline-size: min(100%, 19rem); aspect-ratio: 1; padding: 1.15rem; background: var(--parche) url(img/parche.webp) 0 0 / 220px; box-shadow: inset 1.5px 1.5px 1px #fffdf7, inset -1.5px -1.5px 2px rgb(var(--som) / .20), 1px 1px 0 rgb(var(--som) / .3), 3px 4px 5px rgb(var(--som) / .28), 9px 13px 22px rgb(var(--som) / .17); }
@@ -215,8 +217,6 @@ form .boton { justify-self: center; }
 /* tras el Juez: pantallas estrechas y sombra del sobre */
 .parche .borda { font-size: clamp(2.45rem, 12.8vw, 3.3rem); } .parche .abanico { inline-size: min(100%, 15rem); }
 @media (max-width: 23rem) { .parche { padding-inline: 2.1rem; } .parche .t { font-size: 1.08rem; } .bolsillo .nota { font-size: .94rem; } .bolsillo .nota .frase { font-size: 1.02rem; } .bolsillo .nota .versal { font-size: .64rem; letter-spacing: .08em; } }
-/* segunda vuelta de Joaquín: aguja azul y más pequeña; el cruce sigue la onda de la versión 1 */
-.nudo .aguja3 { inset: 43% auto auto 50%; inline-size: 26cqi; translate: -50% -50%; aspect-ratio: 900 / 660; filter: none; }
-.cruce { block-size: 12rem; margin-block: -2rem -2.8rem; } .cruce .hebra2 { position: absolute; inset: 0; }
-.cruce .hebra2 i { position: absolute; inset: 0 auto auto 0; inline-size: 15px; block-size: 27px; background: url(img/punto.webp) 0 0 / 100% 100%; } .mov .cruce .hebra2 i { opacity: 0; transition: opacity .12s linear; } .mov .cruce .hebra2 i.ya { opacity: 1; }
-.cruce .ag { inline-size: 84px; max-inline-size: none; transform-origin: 0 0; visibility: hidden; filter: drop-shadow(3px 3px 1.5px rgb(84 74 54 / .5)); }
+/* tercera vuelta de Joaquín: las dos agujas son las de la versión 1; flor sin color en el paño de los nombres */
+.hoja .ramita { inline-size: 17cqi; block-size: auto; rotate: 6deg; margin-block-end: 1cqi; opacity: 0; } [data-estado="leyendo"] .hoja .ramita, [data-estado="levantando"] .hoja .ramita { opacity: 1; transition: opacity 1.2s ease-out; }
+@media (max-aspect-ratio: 1) and (max-height: 720px) { .hoja .ramita { inline-size: 14cqi; } }

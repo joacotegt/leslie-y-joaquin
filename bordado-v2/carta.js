@@ -169,20 +169,15 @@
     $('.dias').textContent = Math.floor(s / 86400); $('[data-u=h]').textContent = dos(Math.floor(s / 3600) % 24); $('[data-u=m]').textContent = dos(Math.floor(s / 60) % 60); $('[data-u=s]').textContent = dos(s % 60); };
   const cada = setInterval(tic, 1000); tic();
 
-  /* —— Cruce: la aguja recorre la onda de lado a lado sin parar y va pasando por tres posturas (hebra suelta, aguja metida en la tela, hebra tirante) —— */
+  /* —— Cruce: la aguja cose de un lado a otro —— */
   $$('.cruce').forEach(caja => {
-    const ag = $('.ag', caja), he = $('.hebra2', caja), D = 5200, P = 14.4; let puntos = [], via, L = 0, w = 0, hecho = false;
-    const arma = todo => { w = caja.clientWidth; const h = caja.clientHeight, y = h * .62; via = document.createElementNS('http://www.w3.org/2000/svg', 'path'); via.setAttribute('d', `M-10 ${y + 14}C${w * .16} ${y - 40} ${w * .3} ${y + 46} ${w * .5} ${y}S${w * .84} ${y - 40} ${w + 10} ${y + 8}`); L = via.getTotalLength();
-      he.textContent = ''; puntos = Array.from({ length: Math.ceil(L / P) }, (_, i) => { const a = via.getPointAtLength(i * P), b = via.getPointAtLength((i + 1) * P), e = document.createElement('i'); e.style.transform = `translate(${(a.x + b.x) / 2 - 7.5}px, ${(a.y + b.y) / 2 - 10}px) rotate(${Math.atan2(b.y - a.y, b.x - a.x)}rad)`; if (todo) e.className = 'ya'; he.append(e); return e; }); };
-    /* postura: giro, estirón a lo ancho, alto y cuánto de la aguja queda bajo la tela */
-    const POSES = [[2, 1, 1, 0], [-3, .94, .86, 1], [13, 1.12, .92, 0]], ciclos = Math.max(4, Math.round(Math.min(innerWidth, 700) / 90));
-    const postura = c => { const k = Math.floor(c * 3) % 3, f = suave(c * 3 % 1), a = POSES[k], b = POSES[(k + 1) % 3]; return a.map((v, i) => v + (b[i] - v) * f); };
-    const cruza = () => { hecho = true; arma(quieto.matches); if (quieto.matches) return; const al = ag.offsetHeight, cy = al * .635, fin = L + 12, t0 = performance.now(); ag.style.visibility = 'visible';
-      const paso = t => { const u = Math.min(Math.max((t - t0) / D, 0), 1), s = u * fin, q = via.getPointAtLength(Math.min(s, L)), x = q.x + Math.max(s - L, 0), [g, ex, ey, m] = postura(u * ciclos % 1);
-        puntos.forEach((e, i) => { if ((i + .15) * P <= s) e.classList.add('ya'); }); ag.style.transform = `translate(${x}px, ${q.y}px) rotate(${g}deg) scale(${ex}, ${ey}) translate(0, ${-cy}px)`; ag.style.clipPath = `inset(0 0 ${m * 27}% 0)`;
-        if (u < 1) requestAnimationFrame(paso); else ag.style.visibility = 'hidden'; }; requestAnimationFrame(paso); };
+    const svg = $('svg', caja), ag = $('.ag', caja); let puesta = false;
+    const arma = () => { svg.textContent = ''; const w = caja.clientWidth, h = caja.clientHeight, y = h / 2; return hilo(svg, `M-10 ${y + 14}C${w * .16} ${y - 40} ${w * .3} ${y + 46} ${w * .5} ${y}S${w * .84} ${y - 40} ${w + 10} ${y + 8}`, { color: '#8d9b7a', ancho: 3.4, punto: 13, hueco: 7 }); };
+    const cruza = () => { if (puesta) return; puesta = true; const { guia, L } = arma(); if (quieto.matches) return; guia.style.strokeDashoffset = L; ag.style.visibility = 'visible'; const t0 = performance.now(), D = 5200, al = ag.offsetHeight;
+      const paso = t => { const u = Math.min((t - t0) / D, 1), v = u * 1.12, s = Math.min(v, 1) * L, a = guia.getPointAtLength(Math.max(s - 3, 0)), b = guia.getPointAtLength(Math.min(s + 60, L)), extra = Math.max(v - 1, 0) * L; const onda = Math.sin(u * 60) * 2.5;
+        guia.style.strokeDashoffset = L - s; ag.style.transform = `translate(${a.x + extra}px, ${a.y - al / 2 + onda}px) rotate(${Math.atan2(b.y - a.y, Math.max(b.x - a.x, 1))}rad)`; if (u < 1) requestAnimationFrame(paso); else ag.style.visibility = 'hidden'; }; requestAnimationFrame(paso); };
     new IntersectionObserver((v, o) => { if (v[0].isIntersecting) { o.disconnect(); cruza(); } }, { rootMargin: '0px 0px -28% 0px' }).observe(caja);
-    new ResizeObserver(() => { if (hecho && caja.clientWidth !== w) { ag.style.display = 'none'; arma(true); } }).observe(caja);
+    let w = caja.clientWidth; new ResizeObserver(() => { if (puesta && caja.clientWidth !== w) { w = caja.clientWidth; arma().guia.style.strokeDashoffset = 0; } }).observe(caja);
   });
   $$('.vuela').forEach(v => new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); v.classList.add('volando'); } }, { rootMargin: '0px 0px -25% 0px' }).observe(v));
 
