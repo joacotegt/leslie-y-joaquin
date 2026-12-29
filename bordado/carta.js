@@ -13,8 +13,28 @@
     g.append(nuevo('path', { d, stroke: 'rgb(84 72 50 / .42)', 'stroke-width': ancho, transform: 'translate(.9 1.5)' }), nuevo('path', { d, stroke: color, 'stroke-width': ancho }), nuevo('path', { d, stroke: 'rgb(255 255 255 / .55)', 'stroke-width': ancho * .3, transform: 'translate(-.3 -.5)' }));
     svg.append(g); guia.style.strokeDasharray = L; return { guia, L };
   }
+  /* —— Hilo de cerca (la hoja): cada puntada se dibuja sola, con sus cabos torcidos, su sombra y el agujero donde entra la aguja —— */
+  const azar = n => () => (n = (n * 16807) % 2147483647) / 2147483647, tono = (hex, k) => { const n = parseInt(hex.slice(1), 16), f = v => Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k); return `rgb(${f(n >> 16)} ${f(n >> 8 & 255)} ${f(n & 255)})`; };
+  function hebra(x, ax, ay, bx, by, g, color, r) {                              // una puntada de a hasta b, de grueso g, en px de lienzo
+    const L = Math.hypot(bx - ax, by - ay), k = g / 3; x.save(); x.translate(ax, ay); x.rotate(Math.atan2(by - ay, bx - ax));
+    const luz = Math.atan2(by - ay, bx - ax), cy = Math.cos(luz) >= -.2 ? 1 : -1;                            // la luz viene de arriba a la izquierda
+    for (const e of [0, L]) { const o = x.createRadialGradient(e, 0, 0, e, 0, g * .95); o.addColorStop(0, 'rgb(52 42 26 / .6)'); o.addColorStop(.5, 'rgb(62 52 34 / .2)'); o.addColorStop(1, 'rgb(62 52 34 / 0)'); x.fillStyle = o; x.fillRect(e - g * 1.2, -g * 1.2, g * 2.4, g * 2.4); }
+    const cuerpo = () => { x.beginPath(); x.moveTo(0, 0); x.bezierCurveTo(L * .06, -g * .56, L * .2, -g * .54, L * .5, -g * .54); x.bezierCurveTo(L * .8, -g * .54, L * .94, -g * .56, L, 0); x.bezierCurveTo(L * .94, g * .56, L * .8, g * .54, L * .5, g * .54); x.bezierCurveTo(L * .2, g * .54, L * .06, g * .56, 0, 0); };
+    x.save(); x.shadowColor = 'rgb(58 47 28 / .5)'; x.shadowBlur = 2.2 * k; x.shadowOffsetX = .9 * k; x.shadowOffsetY = 1.5 * k; x.fillStyle = tono(color, -.2); cuerpo(); x.fill(); x.restore();
+    cuerpo(); x.clip(); const v = x.createLinearGradient(0, -g * .55 * cy, 0, g * .55 * cy); v.addColorStop(0, tono(color, -.06)); v.addColorStop(.3, tono(color, .5)); v.addColorStop(.6, color); v.addColorStop(1, tono(color, -.42)); x.fillStyle = v; x.fillRect(-g, -g, L + 2 * g, 2 * g);
+    const paso = g * .62; x.lineCap = 'round'; for (let i = -g + r() * paso; i < L + g; i += paso) { x.beginPath(); x.moveTo(i, g * .6); x.quadraticCurveTo(i + g * .42, g * .1, i + g * .8, -g * .6); x.lineWidth = g * .13; x.strokeStyle = 'rgb(70 56 32 / .42)'; x.stroke(); x.beginPath(); x.moveTo(i + g * .2, g * .5); x.quadraticCurveTo(i + g * .62, g * .05, i + g, -g * .55); x.lineWidth = g * .1; x.strokeStyle = 'rgb(255 255 255 / .34)'; x.stroke(); }
+    const u = x.createLinearGradient(0, 0, L, 0); u.addColorStop(0, 'rgb(50 40 24 / .55)'); u.addColorStop(.16, 'rgb(50 40 24 / 0)'); u.addColorStop(.84, 'rgb(50 40 24 / 0)'); u.addColorStop(1, 'rgb(50 40 24 / .55)'); x.fillStyle = u; x.fillRect(-g, -g, L + 2 * g, 2 * g); x.restore();
+  }
+  function marcoHilo(caja, w, h) {
+    const p = Math.min(3, Math.max(2, devicePixelRatio || 1)), m = 12, c = document.createElement('canvas'), x = c.getContext('2d'), r = azar(1207), R = 20; c.width = (w + 2 * m) * p; c.height = (h + 2 * m) * p; c.style.cssText = `position:absolute;inset:${-m}px;inline-size:${w + 2 * m}px;block-size:${h + 2 * m}px;max-inline-size:none`; caja.append(c);
+    const guia = document.createElementNS(SVG, 'path'); guia.setAttribute('d', `M${w / 2} 0H${w - R}A${R} ${R} 0 0 1 ${w} ${R}V${h - R}A${R} ${R} 0 0 1 ${w - R} ${h}H${R}A${R} ${R} 0 0 1 0 ${h - R}V${R}A${R} ${R} 0 0 1 ${R} 0Z`);
+    const L = guia.getTotalLength(), n = Math.round(L / 16.4), pts = []; for (let i = 0; i < n; i++) { const s = (i + .08 * (r() - .5)) * L / n, l = 11.8 + 1.8 * (r() - .5), a = guia.getPointAtLength(s), b = guia.getPointAtLength(Math.min(L, s + l)), j = () => (r() - .5) * 1.15; pts.push([(a.x + m + j()) * p, (a.y + m + j()) * p, (b.x + m + j()) * p, (b.y + m + j()) * p, (3.3 + .4 * (r() - .5)) * p]); }
+    let ya = 0; const hasta = k => { for (; ya < k; ya++) hebra(x, ...pts[ya], '#f3ead6', r); };
+    if (quieto.matches || caja.dataset.ya) return hasta(n);
+    caja._cose = () => { caja.dataset.ya = 1; const t0 = performance.now(), d = (caja.dataset.dur || 2.4) * 1000, sigue = t => { hasta(Math.round(n * suave((t - t0) / d))); if (ya < n && c.isConnected) requestAnimationFrame(sigue); }; requestAnimationFrame(sigue); };
+  }
   function marcoCosido(caja) {
-    const w = caja.clientWidth, h = caja.clientHeight; if (!w || caja.dataset.m === w + 'x' + h) return; caja.dataset.m = w + 'x' + h; caja.textContent = '';
+    const w = caja.clientWidth, h = caja.clientHeight; if (!w || caja.dataset.m === w + 'x' + h) return; caja.dataset.m = w + 'x' + h; caja.textContent = ''; if (caja.closest('.hoja')) return marcoHilo(caja, w, h);
     const svg = document.createElementNS(SVG, 'svg'); caja.append(svg); const c = 9;
     const { guia, L } = hilo(svg, `M${c} 0H${w - c}L${w} ${c}V${h - c}L${w - c} ${h}H${c}L0 ${h - c}V${c}Z`);
     const cosido = () => { guia.style.strokeDashoffset = 0; };
@@ -23,19 +43,29 @@
     if (caja.closest('.visto')) caja._cose();
   }
 
+  /* Punto de satén de verdad: cada hebra cruza el trazo de lado a lado, brilla en el lomo y se hunde en los bordes */
+  function saten(a, x, p, color) {
+    const W = a.width, H = a.height, al = x.getImageData(0, 0, W, H).data, hay = (i, j) => i >= 0 && j >= 0 && i < W && j < H && al[((j | 0) * W + (i | 0)) * 4 + 3] > 110, r = azar(612), an = 28 * Math.PI / 180, ux = Math.cos(an), uy = Math.sin(an), g = 1.2 * p, D = Math.hypot(W, H), tope = 11 * p;
+    x.globalCompositeOperation = 'source-atop'; x.fillStyle = tono(color, -.34); x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-over'; x.lineCap = 'round';
+    const punto = (s, e, ox, oy) => { const q = () => (r() - .5) * .45 * p, s1 = Math.min(s + .3 * p + q(), (s + e) / 2 - .2 * p), e1 = Math.max(e - .3 * p + q(), (s + e) / 2 + .2 * p), P = t => [ox + ux * t, oy + uy * t], [ax, ay] = P(s1), [bx, by] = P(e1), k = (r() - .5) * .16, v = x.createLinearGradient(ax, ay, bx, by);
+      v.addColorStop(0, tono(color, -.22 + k)); v.addColorStop(.3, tono(color, .5 + k)); v.addColorStop(.6, tono(color, .14 + k)); v.addColorStop(1, tono(color, -.36 + k * .5));
+      const raya = (d, gr, c) => { x.beginPath(); x.moveTo(ax - uy * d, ay + ux * d); x.lineTo(bx - uy * d, by + ux * d); x.lineWidth = gr; x.strokeStyle = c; x.stroke(); }; raya(.3 * p, g, tono(color, -.55)); raya(0, g * .8, v); raya(-.2 * p, g * .2, 'rgb(255 255 255 / .3)'); };
+    for (let n = -D, fila = 0; n < D; n += g * .94, fila++) { const ox = -uy * n, oy = ux * n; let s = null; for (let t = -D; t < D; t += .5) { const d = hay(ox + ux * t, oy + uy * t); if (d && s === null) s = t; if (s !== null && (!d || t - s > tope * (fila % 2 ? 1 : .7))) { if (t - s > .8 * p) punto(s, t, ox, oy); s = d ? t : null; } } }
+  }
   /* —— Letra bordada: el texto sigue siendo texto; encima se dibuja en punto de satén —— */
   function borda(el) {
     const r = el.getBoundingClientRect(), cs = getComputedStyle(el), f = parseFloat(cs.fontSize), txt = el.dataset.t || (el.dataset.t = el.textContent.trim());
     if (!r.width || el.dataset.w === r.width + '/' + f) return; el.dataset.w = r.width + '/' + f; $('canvas', el)?.remove();
     const p = Math.min(3, Math.max(2, devicePixelRatio || 1)), m = f * .35, W = el.offsetWidth + 2 * m, H = el.offsetHeight + 2 * m;
-    const lienzo = () => { const c = document.createElement('canvas'); c.width = Math.ceil(W * p); c.height = Math.ceil(H * p); return c; };
-    const letra = (x, dx = 0, dy = 0) => { x.font = `${cs.fontWeight} ${f * p}px ${cs.fontFamily}`; x.textBaseline = 'alphabetic'; x.lineJoin = x.lineCap = 'round'; x.lineWidth = f * p * .030;
+    const fina = !!el.closest('.hoja'), lienzo = () => { const c = document.createElement('canvas'); c.width = Math.ceil(W * p); c.height = Math.ceil(H * p); return c; };
+    const letra = (x, dx = 0, dy = 0) => { x.font = `${cs.fontWeight} ${f * p}px ${cs.fontFamily}`; x.textBaseline = 'alphabetic'; x.lineJoin = x.lineCap = 'round'; x.lineWidth = f * p * (fina ? .021 : .030);
       const t = x.measureText(txt), y = m * p + (el.offsetHeight * p - (t.fontBoundingBoxAscent + t.fontBoundingBoxDescent)) / 2 + t.fontBoundingBoxAscent; x.strokeText(txt, m * p + dx, y + dy); x.fillText(txt, m * p + dx, y + dy); };
     const a = lienzo(), x = a.getContext('2d'); x.fillStyle = x.strokeStyle = el.dataset.hilo || '#5d7996'; letra(x);
+    if (fina) saten(a, x, p, el.dataset.hilo); else {
     x.globalCompositeOperation = 'source-atop';                                  // hebras inclinadas dentro de la letra
     const paso = 1.55 * p, inc = a.height * .55; for (let i = -inc, k = 0; i < a.width + inc; i += paso, k++) { x.strokeStyle = k % 2 ? 'rgb(255 255 255 / .34)' : 'rgb(20 28 44 / .26)'; x.lineWidth = paso * .55; x.beginPath(); x.moveTo(i, a.height); x.lineTo(i + inc, 0); x.stroke(); }
     const canto = (dx, dy, color) => { const b = lienzo(), y = b.getContext('2d'); y.fillStyle = y.strokeStyle = color; letra(y); y.globalCompositeOperation = 'destination-out'; y.fillStyle = y.strokeStyle = '#000'; letra(y, dx, dy); x.drawImage(b, 0, 0); };
-    canto(1.1 * p, 1.2 * p, 'rgb(255 255 255 / .55)'); canto(-1 * p, -1.1 * p, 'rgb(18 26 42 / .38)');
+    canto(1.1 * p, 1.2 * p, 'rgb(255 255 255 / .55)'); canto(-1 * p, -1.1 * p, 'rgb(18 26 42 / .38)'); }
     const s = lienzo(), z = s.getContext('2d'); z.shadowColor = 'rgb(74 62 40 / .55)'; z.shadowBlur = 1.8 * p; z.shadowOffsetX = .9 * p; z.shadowOffsetY = 1.6 * p; z.drawImage(a, 0, 0);
     s.setAttribute('aria-hidden', 'true'); s.style.cssText = `inline-size:${W}px;block-size:${H}px;inset-block-start:${-m}px;inset-inline-start:${-m}px;max-inline-size:none`; el.append(s); el.classList.add('hecha');
   }

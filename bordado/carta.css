@@ -26,6 +26,11 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
 .hoja:focus-visible .sigue { outline: 2px solid var(--tinta); outline-offset: 5px; border-radius: 3px; }
 .abrir:focus-visible::after { content: ""; position: absolute; inset: 7px; border: 2.5px dashed var(--tinta); border-radius: 6px; }
 .etiqueta.pista { position: absolute; inset-inline-start: 50%; inset-block-start: 56.6%; translate: -50% 0; }
+/* La primera imagen es el sobre solo: con la imagen ya pintada, el aviso espera 1 s, entra en 1,5 s, se va y vuelve */
+@media (prefers-reduced-motion: no-preference) {
+  .etiqueta.pista { opacity: 0; } [data-estado="cerrada"][data-lista] .etiqueta.pista { animation: respira 5s ease-in-out 1s infinite both; }
+  @keyframes respira { 0%, 100% { opacity: 0; } 30%, 60% { opacity: 1; } 90% { opacity: 0; } }
+}
 .escena:not([data-estado="cerrada"]) .abrir { opacity: 0; pointer-events: none; }
 
 /* La hoja intermedia: lino liso donde se borda la invitación; se detiene para leerla y sube */
@@ -34,9 +39,10 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
 [data-estado="levantando"] .hoja { translate: 0 -106%; transition: translate 1.35s cubic-bezier(.62, .02, .3, 1); pointer-events: none; }
 .hoja .marco { display: grid; align-content: center; justify-items: center; gap: 5cqi; padding: 12cqi 9cqi; text-align: center; }
 .hoja .pespunte { inset: 5.5cqi; }
-.hoja .linea1, .hoja .linea3 { font-size: clamp(1rem, 5.2cqi, 1.5rem); line-height: 1.35; font-style: italic; }
-.hoja .nombres { font: 400 18cqi/1 var(--letra); }
-.hoja .fecha { font: 400 clamp(.7rem, 3.1cqi, .95rem)/1.4 var(--rotulo); letter-spacing: .24em; text-transform: uppercase; }
+.hoja .linea1, .hoja .linea3 { font-size: clamp(1.2rem, 6.2cqi, 1.9rem); line-height: 1.32; font-style: italic; font-weight: 500; }
+.hoja .marco { color: #2d3a4e; text-shadow: 0 .7px 0 rgb(255 252 242 / .5); }
+.hoja .nombres { white-space: nowrap; text-shadow: none; font: 400 20.5cqi/1 var(--letra); }
+.hoja .fecha { font: 500 clamp(1rem, 4.3cqi, 1.3rem)/1.4 var(--rotulo); letter-spacing: .18em; text-transform: uppercase; }
 .hoja .linea1, .hoja .linea3, .hoja .fecha { opacity: 0; }
 [data-estado="leyendo"] .hoja :is(.linea1, .linea3, .fecha), [data-estado="levantando"] .hoja :is(.linea1, .linea3, .fecha) { opacity: 1; transition: opacity .9s ease-out; }
 [data-estado="leyendo"] .hoja .linea3 { transition-delay: 1.5s; } [data-estado="leyendo"] .hoja .fecha { transition-delay: 1.9s; }
@@ -50,7 +56,7 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
 .otra { inset-inline-start: 50%; inset-block-start: 84.8%; translate: -50% -50%; min-block-size: 44px; min-inline-size: 44px; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; display: grid; place-items: center; }
 .baja { inset-inline-start: 50%; inset-block-start: 95.2%; translate: -50% -50%; font: italic 500 clamp(.9rem, 4cqi, 1.05rem)/1 var(--texto); color: var(--tinta); display: inline-flex; gap: .5em; align-items: center; white-space: nowrap; }
 .baja::after { content: ""; inline-size: .42em; block-size: .42em; margin-block-end: .2em; border-inline-end: 1.5px solid; border-block-end: 1.5px solid; rotate: 45deg; }
-.sigue { position: absolute; inset-inline: 0; inset-block-end: 9%; font-style: italic; font-size: clamp(.95rem, 4.4cqi, 1.1rem); opacity: 0; }
+.sigue { position: absolute; inset-inline: 0; inset-block-end: 9%; font-style: italic; font-weight: 500; font-size: clamp(1.1rem, 5.2cqi, 1.45rem); opacity: 0; }
 [data-estado="leyendo"] .sigue { opacity: 1; transition: opacity .9s ease-out 2.8s; } [data-estado="levantando"] .sigue { opacity: 1; }
 /* la aguja que invita a coser: tres cuadros (Canva) que pasan de uno a otro, como el abanico */
 .nudo { position: absolute; inset-inline-start: 50%; translate: -50% -50%; inline-size: 50cqi; block-size: 24cqi; min-block-size: 64px; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; opacity: 0; visibility: hidden; }
