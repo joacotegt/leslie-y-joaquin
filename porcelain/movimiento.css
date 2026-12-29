@@ -1,0 +1,182 @@
+/* Porcelana · movimiento pequeño (capa 4), novena versión
+   Todo es de una sola vez y corto, menos tres bucles pedidos por Joaquín (las copas que brindan, la llave y el azucarero que se destapa). Sin JavaScript o con movimiento reducido, cada pieza queda en su estado
+   final y todo el contenido se ve.
+   Dos marcas en <html>, las dos puestas por la cabecera de la página antes del primer pintado:
+   .mov (se tapa la foto del rasca, el botón guarda su sitio, el texto de regalos se pliega) y
+   .mov-on (lo que aparece con animación nace escondido). Si movimiento.js falla o no arranca en 3 s,
+   la cabecera quita las dos y la carta queda fija, con todo a la vista. */
+
+@property --tinte { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+
+/* —— Aparición: el relieve sube. La sombra crece de cero. —— */
+@media (prefers-reduced-motion: no-preference) {
+  .mov-on .sube { opacity: 0; transition: opacity .9s ease-out; }
+  .mov-on .sube.visto { opacity: 1; }
+  /* la placa no se desvanece: nace plana, del color del fondo, y su sombra crece */
+  .mov-on .placa.sube { opacity: 1; transition: box-shadow 1.1s cubic-bezier(.2, .7, .2, 1); }
+  .mov-on .placa.sube:not(.visto) {
+    box-shadow:
+      inset 0 0 0 rgb(255 255 255 / 0), inset 0 0 0 rgb(var(--sombra-rgb) / 0),
+      0 0 0 rgb(var(--sombra-rgb) / 0), 0 0 0 rgb(var(--sombra-rgb) / 0),
+      0 0 0 rgb(var(--sombra-rgb) / 0), 0 0 0 rgb(var(--sombra-rgb) / 0);
+  }
+  .mov-on .rasca.sube { opacity: 1; transition: box-shadow 1.1s cubic-bezier(.2, .7, .2, 1); }
+  .mov-on .rasca.sube:not(.visto) { box-shadow: 0 0 0 .55rem var(--bizcocho), inset 0 0 0 1px rgb(var(--sombra-rgb) / 0), 0 0 0 .55rem rgb(255 255 255 / 0), 0 0 0 .55rem rgb(var(--sombra-rgb) / 0), 0 0 0 .5rem rgb(var(--sombra-rgb) / 0), 0 0 0 .4rem rgb(var(--sombra-rgb) / 0); }
+  .mov-on .placa.sube > .hondo { transition: opacity .9s ease-out .25s; }
+  .mov-on .placa.sube:not(.visto) > .hondo { opacity: 0; }
+}
+
+/* —— Cruce: la abeja. Dos poses de vuelo que se alternan y una posada. ——
+   .cruce se pone justo debajo de la ilustración de la sección; la abeja llega desde arriba a la izquierda,
+   pasa por delante de la ilustración y se posa a su derecha. */
+.cruce { position: relative; inline-size: 100%; block-size: 0; pointer-events: none; z-index: 2; }
+.abeja { --d: min(74vw, 24rem); position: absolute; inset-inline-end: 7%; inset-block-end: .1rem; inline-size: 3.1rem; aspect-ratio: 1; rotate: 18deg; }
+.abeja img { position: absolute; inset-inline-start: 50%; inset-block-start: 50%; translate: -50% -50%; max-inline-size: none; }
+.abeja .p1 { inline-size: 70.6%; }
+.abeja .p2 { inline-size: 100%; opacity: 0; }
+.abeja .p3 { inline-size: 114%; opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .mov-on .abeja { opacity: 0; }
+  .mov-on .abeja.posada { opacity: 1; }   /* navegador sin observador: posada desde el principio */
+  .mov-on .abeja.vuela { opacity: 1; animation: abeja-camino 2.8s cubic-bezier(.3, .1, .3, 1) .9s both, abeja-entra .35s ease-out .9s both; }
+  .mov-on .abeja.vuela .p1 { animation: abeja-posa 2.8s step-end .9s both; }
+  .mov-on .abeja.vuela .p2 { animation: abeja-ala-a .14s step-end .9s 19, abeja-fuera .01s 3.56s both; }
+  .mov-on .abeja.vuela .p3 { animation: abeja-ala-b .14s step-end .9s 19, abeja-fuera .01s 3.56s both; }
+}
+@keyframes abeja-camino {
+  0%   { translate: calc(var(--d) * -1) -6.5rem;  rotate: 104deg; }
+  24%  { translate: calc(var(--d) * -.74) -3.6rem; rotate: 118deg; }
+  46%  { translate: calc(var(--d) * -.48) -5.4rem; rotate: 72deg; }
+  68%  { translate: calc(var(--d) * -.22) -2.2rem; rotate: 112deg; }
+  88%  { translate: calc(var(--d) * -.04) -.7rem;  rotate: 60deg; }
+  100% { translate: 0 0; rotate: 18deg; }
+}
+/* Paso entre secciones (.cruce.paso): una franja propia, con sitio, entre dos secciones. La abeja es más grande,
+   entra por la izquierda, cruza toda la carta haciendo eses y se posa a la derecha. */
+.cruce.paso { block-size: 7rem; margin-block: -1.8rem; }
+.cruce.paso .abeja { --d: min(100vw, 30rem); inline-size: 5.6rem; inset-inline-end: 4%; inset-block-end: .9rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .mov-on .cruce.paso .abeja.vuela { animation: abeja-paso 4.2s cubic-bezier(.35, .1, .3, 1) .5s both, abeja-entra .35s ease-out .5s both; }
+  .mov-on .cruce.paso .abeja.vuela .p1 { animation: abeja-posa 4.2s step-end .5s both; }
+  .mov-on .cruce.paso .abeja.vuela .p2 { animation: abeja-ala-a .14s step-end .5s 29, abeja-fuera .01s 4.56s both; }
+  .mov-on .cruce.paso .abeja.vuela .p3 { animation: abeja-ala-b .14s step-end .5s 29, abeja-fuera .01s 4.56s both; }
+}
+@keyframes abeja-paso {
+  0%   { translate: calc(var(--d) * -1.05) -1.2rem; rotate: 96deg; }
+  16%  { translate: calc(var(--d) * -.84) -4.4rem;  rotate: 70deg; }
+  33%  { translate: calc(var(--d) * -.64) -.4rem;   rotate: 128deg; }
+  50%  { translate: calc(var(--d) * -.45) -4.8rem;  rotate: 66deg; }
+  67%  { translate: calc(var(--d) * -.27) -.8rem;   rotate: 124deg; }
+  84%  { translate: calc(var(--d) * -.1) -3rem;     rotate: 72deg; }
+  100% { translate: 0 0; rotate: 18deg; }
+}
+.abeja.posada-ya { pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+@keyframes abeja-entra { from { opacity: 0; } }
+@keyframes abeja-posa { 0% { opacity: 0; } 95% { opacity: 1; } 100% { opacity: 1; } }
+@keyframes abeja-ala-a { 0% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes abeja-ala-b { 0% { opacity: 0; } 50% { opacity: 1; } }
+@keyframes abeja-fuera { to { opacity: 0; } }
+
+/* —— Azucarero: se destapa (novena versión; Joaquín, 2026-12-29) ——
+   Gifts ya no esconde nada: el azucarero es un adorno más grande que se destapa solo, en bucle con descanso, y también
+   al tocarlo (.toca). Quieto, con movimiento reducido o sin JavaScript, está tapado.
+   Son dos piezas enteras del mismo dibujo (el azucarero abierto, que ya trae la tapa separada del cuenco), cada una
+   fundida siguiendo su propio canto (ilustraciones/cortar_v5.py): ni se parte una imagen con una línea recta ni se
+   cambia de dibujo al abrir. Tapado es la tapa bajada sobre la boca. */
+.azucarero { position: relative; inline-size: 9.4rem; aspect-ratio: 617 / 700; margin-block: -.3rem -1.1rem; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.azucarero img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; max-inline-size: none; }
+.azucarero .tapa { translate: 0 6%; transform-origin: 35% 34%; }
+@media (prefers-reduced-motion: no-preference) {
+  .mov-on .visto .azucarero .tapa { animation: mov-destapa 5.2s ease-in-out .9s infinite both; }
+}
+@keyframes mov-destapa {
+  0%, 60%, 100% { translate: 0 6%; rotate: 0deg; }
+  13% { translate: 2% -3%; rotate: -8deg; }
+  17%, 44% { translate: 2% -1.5%; rotate: -7deg; }
+}
+.pista { display: none; }
+.mov .pista { display: block; transition: opacity .3s ease; }
+.pista .si { display: none; }
+.azahar[aria-pressed="true"] ~ .pista .no { display: none; }
+.azahar[aria-pressed="true"] ~ .pista .si { display: inline; color: var(--cobalto); }
+
+/* —— Azahar: una gota de cobalto lo tiñe —— */
+.azahar { position: relative; inline-size: 7rem; aspect-ratio: 600 / 589; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.azahar img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+.azahar .tinte {
+  --tinte: 0%;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 calc(var(--tinte) - 14%), transparent var(--tinte));
+          mask-image: radial-gradient(circle at 50% 50%, #000 calc(var(--tinte) - 14%), transparent var(--tinte));
+  transition: --tinte 1.5s cubic-bezier(.3, .6, .3, 1);
+}
+.azahar[aria-pressed="true"] .tinte { --tinte: 114%; }
+@media (prefers-reduced-motion: reduce) { .azahar .tinte { transition-duration: .01s; } }
+
+/* —— Rasca y descubre: una placa redonda; debajo del blanco, la foto de la pareja —— */
+.rasca { position: relative; inline-size: min(13.5rem, 82%); aspect-ratio: 1; border-radius: 50%; margin-block: .9rem .4rem;
+  background: var(--placa);
+  box-shadow: 0 0 0 .55rem var(--bizcocho), inset 0 0 0 1px rgb(var(--sombra-rgb) / .25),
+    -1px -1px 0 .55rem #fff, 1px 1px 0 .55rem rgb(var(--sombra-rgb) / .28), 5px 7px 10px .5rem rgb(var(--sombra-rgb) / .26), 12px 16px 26px .4rem rgb(var(--sombra-rgb) / .14); }
+.rasca img, .rasca canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; border-radius: 50%; }
+.rasca img { object-fit: cover; box-shadow: inset 2px 2px 4px rgb(0 0 0 / .25); }
+.rasca::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 2px 3px 5px rgb(60 50 40 / .35), inset -1px -1px 1px rgb(255 255 255 / .5); pointer-events: none; }
+.rasca { touch-action: none; }
+.rasca img { -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
+.rasca.descubierto { touch-action: auto; }
+.rasca canvas { touch-action: none; cursor: grab; transition: opacity .7s ease; }
+@media (prefers-reduced-motion: reduce) { .rasca canvas, .mov .dentro, .pista { transition: none !important; } }
+.rasca:not(.descubierto), .rasca.rascando { -webkit-user-select: none; user-select: none; }
+.rasca.descubierto canvas { opacity: 0; pointer-events: none; }
+.enlace { -webkit-tap-highlight-color: transparent; min-block-size: 2.75rem; padding: .6rem 1rem; border: 0; background: none; cursor: pointer; color: var(--suave); font: 400 .7rem/1.3 var(--rotulo); letter-spacing: .2em; text-transform: uppercase; text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 1px; }
+.enlace[hidden] { display: none; }
+/* con JavaScript el botón guarda siempre su sitio (antes de arrancar y después de descubrir): nada salta */
+.mov .enlace[hidden] { display: block; visibility: hidden; }
+/* y la foto no se ve hasta que la capa está pintada encima */
+.mov .rasca:not(.listo) img { visibility: hidden; }
+.rasca:focus { outline: none; }
+
+/* ———— Séptima versión (correcciones de Joaquín a la carta, 2026-12-28): microanimaciones con piezas nuevas ————
+   Todas de una sola vez, al entrar en pantalla la placa o la pieza. Sin JavaScript o con movimiento reducido,
+   cada pieza queda en su postura de reposo. */
+
+/* La llave cuelga junto a su cerradura y se balancea hasta quedarse quieta */
+.cerrojo { display: flex; align-items: flex-start; justify-content: center; gap: 1.1rem; }
+.cerrojo .chapa { inline-size: 5.8rem; }
+.cerrojo .llave { inline-size: 3.7rem; margin-block-start: .1rem; transform-origin: 50% 13%; }
+/* La jarra se inclina y deja caer dos gotas de cobalto en la taza */
+.sirve { position: relative; inline-size: 11.6rem; block-size: 8.2rem; }
+.sirve img { position: absolute; max-inline-size: none; }
+.sirve .jarra { inset-inline-end: 0; inset-block-start: 0; inline-size: 6rem; transform-origin: 38% 88%; }
+.sirve .taza { inset-inline-start: .9rem; inset-block-end: 0; inline-size: 4.4rem; }
+.sirve .cae { inset-inline-start: 3.25rem; inset-block-start: 3rem; inline-size: .72rem; opacity: 0; }
+/* La gota que cae sobre el azahar antes de teñirlo */
+.azahar img.cae { inset: -28% auto auto 42%; inline-size: 16%; block-size: auto; opacity: 0; pointer-events: none; z-index: 1; }
+/* Los momentos del día: cada pieza con su hora */
+.momentos { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.15rem; }
+.momentos li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: .85rem; align-items: center; }
+.momentos img { inline-size: 100%; max-block-size: 3.6rem; object-fit: contain; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Octava versión (Joaquín, 2026-12-29): «no podemos cargar con animaciones». De las piezas nuevas solo se mueven
+     dos, en bucle y también al tocarlas (.toca): la llave (la única de las cuatro placas seguidas) y las copas de
+     The day, que brindan. El sombrero, la jarra y las demás piezas de los momentos se quedan quietas. */
+  .mov-on .visto .cerrojo .llave { animation: mov-cuelga 4.4s ease-in-out .55s infinite both; }
+  .mov-on .visto .brinda img { animation: mov-brinda-i 3.6s ease-in-out .7s infinite both; }
+  .mov-on .visto .brinda img + img { animation-name: mov-brinda-d; }
+  .mov-on .rueda.sube { transition: opacity .7s ease-out, rotate 1.3s cubic-bezier(.2, .7, .2, 1), translate 1.3s cubic-bezier(.2, .7, .2, 1); }
+  .mov-on .rueda.sube:not(.visto) { rotate: -120deg; translate: -2.6rem 0; }
+  /* La abeja, ya posada, se va volando al tocarla */
+  .mov-on .cruce .abeja.vuela.se-va { animation: abeja-huye 1.5s cubic-bezier(.45, 0, .8, .5) both; pointer-events: none; }
+  .mov-on .cruce .abeja.vuela.se-va .p1 { animation: none; opacity: 0; }
+  .mov-on .cruce .abeja.vuela.se-va .p2 { animation: abeja-ala-a .14s step-end 11 both; }
+  .mov-on .cruce .abeja.vuela.se-va .p3 { animation: abeja-ala-b .14s step-end 11 both; }
+  .azahar[aria-pressed="true"] img.cae { animation: mov-gota-azahar .5s cubic-bezier(.5, 0, .9, .5) both; }
+  .azahar[aria-pressed="true"] .cae ~ .tinte { transition-delay: .42s; }
+}
+/* la llave se balancea y se queda quieta un momento antes de volver a empezar */
+@keyframes mov-cuelga { 0% { rotate: 0deg; } 9% { rotate: 15deg; } 22% { rotate: -10deg; } 35% { rotate: 6.5deg; } 47% { rotate: -3.5deg; } 57% { rotate: 1.5deg; } 66%, 100% { rotate: 0deg; } }
+/* el brindis de The Estate (se apartan, se inclinan hasta tocarse dos veces y vuelven), con la repetición más seguida */
+@keyframes mov-brinda-i { 0%, 67%, 100% { transform: none; } 18% { transform: translate(-4.6%, -3%) rotate(0deg); } 29% { transform: translate(-4.6%, -3%) rotate(5.6deg); } 36% { transform: translate(-4.6%, -3%) rotate(3deg); } 44% { transform: translate(-4.6%, -3%) rotate(5.6deg); } 55% { transform: translate(-4.6%, -3%) rotate(0deg); } }
+@keyframes mov-brinda-d { 0%, 67%, 100% { transform: none; } 18% { transform: translate(4.6%, -3%) rotate(0deg); } 29% { transform: translate(4.6%, -3%) rotate(-5.6deg); } 36% { transform: translate(4.6%, -3%) rotate(-3deg); } 44% { transform: translate(4.6%, -3%) rotate(-5.6deg); } 55% { transform: translate(4.6%, -3%) rotate(0deg); } }
+@keyframes abeja-huye { 0% { translate: 0 0; rotate: 18deg; opacity: 1; } 22% { translate: -.6rem -1.8rem; rotate: 64deg; opacity: 1; } 80% { opacity: 1; } 100% { translate: calc(var(--d) * .42) -9.5rem; rotate: 58deg; opacity: 0; } }
+@keyframes mov-gota-azahar { 0% { opacity: 0; translate: 0 0; } 12% { opacity: 1; } 88% { opacity: 1; scale: 1; } 100% { opacity: 0; translate: 0 4.6rem; scale: .6; } }

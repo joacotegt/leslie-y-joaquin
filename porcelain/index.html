@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Tessa &amp; Tobias · 23 May 2027</title>
+<script>/* Hay JavaScript: antes de pintar nada se tapa la foto del rasca y lo que aparece con animación nace escondido.
+   Si movimiento.js falla o no arranca en 3 s, se quitan las dos marcas y la carta queda fija, con todo a la vista. */
+document.documentElement.classList.add("mov", "mov-on");
+function sinMov() { if (!window.__mov) { window.__sinMov = true; document.documentElement.classList.remove("mov", "mov-on"); } }
+setTimeout(sinMov, 3000);
+/* La puerta: mientras la portada dice que la carta de porcelana está cerrada, no se baja. La cierra solo el aviso
+   de la propia portada; si la portada no carga, la carta queda abierta. */
+(() => {
+  const r = document.documentElement; let abierta = false, senal = false;
+  /* si la portada no da señal en 3 s (no cargó), se cambia por la imagen del jardín pintado */
+  setTimeout(() => { if (!senal) r.classList.add('sin-portada'); }, 3000);
+  const resto = () => document.querySelectorAll('main, .cierre');
+  addEventListener('message', (e) => {
+    const marco = document.querySelector('.portada iframe'), d = e.data;
+    if (!marco || e.source !== marco.contentWindow || !d || !d.porcelana) return;
+    senal = true; r.classList.remove('sin-portada');
+    if (d.porcelana === 'cerrada' && !abierta) {
+      if (scrollY > 2 || location.hash.length > 1) abierta = true;     // se recargó con la carta bajada, o se entró por un ancla: no se encierra a nadie
+      else { r.classList.add('puerta'); resto().forEach((x) => { x.inert = true; }); }
+    }
+    if ((d.porcelana === 'pintando' || d.porcelana === 'pintado') && !abierta) {
+      abierta = true; r.classList.remove('puerta'); resto().forEach((x) => { x.inert = false; });
+    }
+    document.querySelector('.baja')?.classList.toggle('ya', d.porcelana === 'pintado');
+  });
+})();</script>
+<link rel="stylesheet" href="porcelana.css">
+<link rel="stylesheet" href="movimiento.css">
+<style>
+  /* Carta de muestra de Porcelain. Pareja, fecha, lugar y foto inventados. Sigue ../../mezcla.md. */
+  body { overflow-x: clip; }
+  html.puerta, html.puerta body { overflow: hidden; }
+
+  /* Portada: la pieza aprobada, en un marco a todo el ancho y alto de la pantalla, para que se vea igual que suelta.
+     Es una losa de porcelana apoyada sobre el fondo de la carta: termina en su canto y echa sombra sobre lo de abajo. */
+  .portada { position: relative; z-index: 1; block-size: 100vh; block-size: 100dvh; inline-size: 100%; background: #d6d2cb;
+    box-shadow: 0 1.5px 0 #faf8f4, 0 3px 4px rgb(72 64 52 / .28), 0 9px 18px rgb(72 64 52 / .16); }
+  .portada iframe { display: block; inline-size: 100%; block-size: 100%; border: 0; }
+  .sin-portada .portada iframe { display: none; }
+  .sin-portada .portada { background: #dbd7d0 url(esmalte.webp) center / contain no-repeat; }
+  /* El sitio exacto de la imagen dentro de la portada (la misma cuenta que hace la pieza), para colocar el aviso de bajar
+     abajo del jardín ya pintado (corrección de Joaquín), en el hueco de baldosas entre dos parejas de la pista. */
+  .sitio { position: absolute; inset-block-start: 50%; inset-inline-start: 50%; translate: -50% -50%; pointer-events: none;
+    inline-size: min(100%, 100vh * 9 / 19.5); inline-size: min(100%, 100dvh * 9 / 19.5); aspect-ratio: 9 / 19.5; container-type: inline-size; }
+  .baja { position: absolute; inset-inline-start: 53%; inset-block-start: 96.6%; translate: -50% -50%; margin: 0;
+    display: inline-flex; align-items: center; gap: .45em; padding: .36em .7em .38em; border-radius: 999px; white-space: nowrap;
+    font: italic 400 clamp(.66rem, 3cqi, .8rem)/1.2 "Bodoni Moda", "Bodoni 72", Didot, Georgia, serif; letter-spacing: .03em; color: rgb(38 68 146 / .9);
+    background: linear-gradient(150deg, #efece7, #e4e0da 55%, #d9d5ce);
+    box-shadow: inset 1px 1px .5px rgb(255 255 255 / .85), inset -1px -1.5px 2px rgb(110 100 86 / .26), 1.5px 2.5px 3px rgb(72 64 52 / .30), 4px 7px 11px rgb(72 64 52 / .15);
+    opacity: 0; transition: opacity .9s ease-out .4s; }
+  .baja.ya { opacity: 1; }
+  .baja::after { content: ""; inline-size: .38em; block-size: .38em; margin-block-end: .2em; border-inline-end: 1.5px solid; border-block-end: 1.5px solid; rotate: 45deg; }
+  .sin-portada .baja { opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) { .baja.ya::after { animation: baja-late 1.5s ease-in-out 1.4s 3; } }
+  @keyframes baja-late { 50% { translate: 0 .22em; } }
+  @media (prefers-reduced-motion: reduce) { .baja { transition: none; } }
+
+  main { max-inline-size: 27rem; margin-inline: auto; padding: 4.5rem 1.25rem 2rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 5rem; text-align: center; justify-items: center; }
+  section { display: grid; grid-template-columns: minmax(0, 1fr); gap: .9rem; justify-items: center; inline-size: 100%; }
+  section.junta { margin-block-start: -2.6rem; }                      /* placas pequeñas seguidas: van más juntas */
+  img { display: block; max-inline-size: 100%; block-size: auto; }
+  .placa { inline-size: 100%; }
+  .hondo { display: grid; gap: .9rem; justify-items: center; }
+  .g1 { inline-size: min(74%, 17rem); }
+  .sangre { inline-size: 100vw; max-inline-size: 34rem; }
+  .g2 { inline-size: 5.6rem; }
+  .g2.fina { inline-size: 3.4rem; }
+  .g3 { inline-size: 3.6rem; opacity: .7; }
+  .lado { display: flex; align-items: center; justify-content: center; gap: 1rem; }
+  .fila { display: flex; gap: 1rem; align-items: center; justify-content: center; }
+
+  /* Piezas de apoyo (Joaquín, 2026-12-29): no todo al centro. Van a una esquina, más grandes y saliéndose de la
+     columna (en el móvil, de la pantalla), para dar aire. */
+  @media (max-width: 36rem) { main { overflow-x: clip; } }           /* lo que sale de la pantalla se corta ahí: la página no se ensancha */
+  .esq-i { justify-self: start; }
+  .esq-d { justify-self: end; }
+  .naranja-esq { inline-size: 8.6rem; max-inline-size: none; margin-inline-start: -3.6rem; margin-block: -1rem -1.4rem; }
+  .hoja-esq { inline-size: 6.6rem; max-inline-size: none; margin-inline-end: -3rem; margin-block: -.4rem -1.6rem; rotate: 16deg; opacity: .75; }
+  .capullo-pie { inline-size: 4.4rem; margin-block: .5rem -.5rem; opacity: .85; }
+  .ramita-esq { inline-size: 7rem; max-inline-size: none; margin-inline-start: -3rem; margin-block: -.4rem -1.4rem; rotate: -12deg; opacity: .75; }
+
+  /* El día: cada momento con su pieza y, después, la mesa */
+  .dia { inline-size: 100%; margin-block-start: .6rem; }
+  /* los momentos, en vertical como en Trousseau (Joaquín, 29-12): cada uno apilado y centrado, la pieza arriba y grande,
+     debajo su hora y su texto, y un hilo fino entre momento y momento */
+  .dia .momentos { gap: 1.5rem; text-align: center; }
+  .dia .momentos li { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: .55rem; }
+  .dia .momentos li + li::before { content: ""; inline-size: 1px; block-size: 2.6rem; margin-block-end: .9rem; background: currentColor; opacity: .28; }
+  .dia .momentos img { inline-size: 9rem; block-size: 8.2rem; max-block-size: none; object-fit: contain; }
+  .dia .momentos img.alta { block-size: 12.5rem; }   /* la mandolina es una pieza de pie: con el alto de las demás quedaba pequeña (Joaquín) */
+  .dia .momentos .hora { font-size: .86rem; margin-block-end: .3rem; }
+  /* las copas: dos piezas enteras, cada copa recortada por su silueta con su sombra (ilustraciones/cortar_v5.py), una
+     encima de la otra en el mismo lienzo. Nada de partir la imagen con una línea recta (Joaquín). */
+  .brinda { position: relative; display: block; inline-size: 9rem; aspect-ratio: 600 / 510; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  .dia .momentos .brinda img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+  .brinda img:first-child { transform-origin: 37% 68%; }
+  .brinda img + img { transform-origin: 63% 68%; }
+  /* La mesa (Joaquín, 2026-12-29): a todo el ancho del móvil. Dos opciones para elegir: la mesa completa (por defecto;
+     la losa centrada, con el mismo aire a cada lado) y ?mesa=horizontal (horizontal, cortada por la derecha). */
+  .mesa-marco { inline-size: min(100vw, 30rem); justify-self: center; overflow: clip; margin-block: 1.8rem -1rem; }
+  .mesa-marco img { max-inline-size: none; inline-size: 100%; margin-inline-start: -2.8%; }
+  [data-mesa="horizontal"] .mesa-marco img { inline-size: 236%; margin-inline-start: -7%; }
+  /* The menu: la taza junto a la jarra, quietas */
+  .servicio { display: flex; align-items: flex-end; justify-content: center; gap: 0; }
+  .servicio .jarra { inline-size: 6.2rem; margin-inline-start: -1.5rem; }
+  .servicio .taza { inline-size: 4.9rem; margin-block-end: -.1rem; position: relative; z-index: 1; }
+  .cerrojo { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  .momentos .hora { display: block; font: 400 .74rem/1.3 var(--rotulo); letter-spacing: .2em; text-transform: uppercase; color: var(--suave); margin-block-end: .15rem; }
+  .cuenta { display: grid; grid-template-columns: repeat(4, minmax(0, 4.3rem)); gap: clamp(.2rem, 2cqi, .7rem); justify-content: center; }
+  .cuenta[hidden] { display: none; }
+  .cuenta .versal { font-size: .6rem; letter-spacing: .14em; }
+  .cuenta div { display: grid; gap: .3rem; }
+  .cuenta .cifra { font-size: clamp(1.45rem, 10cqi, 2.15rem); font-variant-numeric: tabular-nums lining-nums; }
+  /* Rasca: la frase de después ocupa el sitio del botón */
+  .pie { display: grid; justify-items: center; }
+  .pie > * { grid-area: 1 / 1; }
+  .pie .tras { margin: 0; align-self: center; }
+  .mov .pie .tras { opacity: 0; visibility: hidden; transition: opacity .7s ease .3s, visibility 0s .3s; }
+  .mov .rasca.descubierto ~ .pie .tras { opacity: 1; visibility: visible; }
+  @media (prefers-reduced-motion: reduce) { .mov .pie .tras { transition: none; } }
+  /* Questions: cada pregunta plegada; se abre con un toque y, al abrir una, se cierra la anterior (Joaquín) */
+  .preguntas { inline-size: 100%; margin: .4rem 0 0; text-align: start; border-block-start: 1px solid rgb(31 63 143 / .28); }
+  .preguntas details { border-block-end: 1px solid rgb(31 63 143 / .28); }
+  .preguntas summary { position: relative; display: flex; align-items: center; min-block-size: 3rem; padding: .85rem 2.4rem .85rem .15rem; cursor: pointer; list-style: none;
+    font: 400 .74rem/1.4 var(--rotulo); letter-spacing: .2em; text-transform: uppercase; color: var(--tinta, #1f3f8f); -webkit-tap-highlight-color: transparent; }
+  .preguntas summary::-webkit-details-marker { display: none; }
+  .preguntas summary::after { content: "+"; position: absolute; inset-inline-end: .35rem; inset-block-start: 50%; translate: 0 -54%; font: 300 1.5rem/1 var(--rotulo); letter-spacing: 0; transition: rotate .25s ease; }
+  .preguntas details[open] summary::after { rotate: 45deg; }
+  .preguntas summary:focus-visible { outline: 2px solid var(--tinta, #1f3f8f); outline-offset: 2px; }
+  .preguntas details p { margin: 0 0 1.1rem; padding-inline: .15rem; max-inline-size: none; }
+  @media (prefers-reduced-motion: reduce) { .preguntas summary::after { transition: none; } }
+  form { display: grid; gap: 1.3rem; inline-size: 100%; }
+
+  /* Cierre: la rama a sangre sobre el fondo de la carta */
+  .cierre { position: relative; inline-size: 100%; max-inline-size: 30rem; margin: 3rem auto 0; aspect-ratio: 9 / 19.5; display: grid; align-content: start; justify-items: start; padding: 16% 1.5rem 0; text-align: start; gap: .5rem; }
+  .cierre::before { content: ""; position: absolute; inset: 0; background: url(cierre.webp) center / cover no-repeat; }
+  .cierre > * { position: relative; }
+  @media (min-width: 31rem) { .cierre::before { -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent); } }
+</style>
+</head>
+<body>
+<header class="portada">
+  <iframe src="portada.html" title="The letter: tap the seal to open it"></iframe>
+  <div class="sitio"><p class="baja" aria-hidden="true">Scroll down</p></div>
+</header>
+
+<main>
+  <section aria-labelledby="h-bienvenida">
+    <img class="sube rueda esq-i naranja-esq" src="naranja.webp" alt="" width="700" height="662">
+    <p class="versal sube">Together with their families</p>
+    <h1 class="t-titulo sube" id="h-bienvenida">Tessa &amp; Tobias</h1>
+    <p class="t-frase sube">From the first light to the last song.</p>
+    <p class="t-texto suave sube">Come and spend a day with us among the orange trees, above the bay of Nafplio: a ceremony under the arch, a long table at dusk, and dancing until late.</p>
+  </section>
+
+  <section aria-labelledby="h-falta">
+    <div class="placa sube"><div class="hondo">
+      <span class="filo"></span>
+      <p class="versal" id="h-falta">Not long now</p>
+      <div class="cuenta" hidden>
+        <div><span class="cifra" data-u="d">0</span><span class="versal suave">days</span></div>
+        <div><span class="cifra" data-u="h">00</span><span class="versal suave">hours</span></div>
+        <div><span class="cifra" data-u="m">00</span><span class="versal suave">minutes</span></div>
+        <div><span class="cifra" data-u="s">00</span><span class="versal suave">seconds</span></div>
+      </div>
+      <p class="cifra fecha">23 May 2027</p>
+      <!-- el capullo, dentro del recuadro y abajo, como pie (Joaquín) -->
+      <img class="capullo-pie" src="capullo.webp" alt="" width="600" height="600">
+    </div></div>
+  </section>
+
+  <section aria-labelledby="h-rasca">
+    <p class="versal sube" id="h-rasca">Scratch and discover</p>
+    <p class="t-frase sube">Rub the porcelain. Someone is waiting underneath.</p>
+    <div class="rasca sube" data-rotulo="Scratch">
+      <img src="foto-muestra.webp" width="800" height="800" alt="Tessa and Tobias laughing among the orange trees, the sea behind them">
+    </div>
+    <div class="pie">
+      <button class="enlace" type="button" hidden>Reveal the photo</button>
+      <p class="t-frase tras">We can&rsquo;t wait to see you there.</p>
+    </div>
+  </section>
+
+  <!-- El cruce: una franja con sitio, entre dos secciones. La abeja cruza la carta de lado a lado y se posa. -->
+  <div class="cruce paso"><span class="abeja" aria-hidden="true">
+    <img class="p1" src="abeja-1.webp" alt="" width="339" height="477">
+    <img class="p2" src="abeja-2.webp" alt="" width="490" height="476">
+    <img class="p3" src="abeja-3.webp" alt="" width="500" height="424">
+  </span></div>
+
+  <section aria-labelledby="h-dia">
+    <p class="versal sube">Sunday 23 May 2027</p>
+    <h2 class="t-seccion sube" id="h-dia">The day</h2>
+    <div class="dia">
+      <ol class="momentos">
+        <li class="sube"><img src="anillos.webp" alt="" width="569" height="477"><div><span class="hora">17:00</span>Ceremony under the arch</div></li>
+        <li class="sube"><span class="brinda toca"><img src="copa-izq.webp" alt="" width="600" height="510"><img src="copa-der.webp" alt="" width="600" height="510"></span><div><span class="hora">18:30</span>Drinks by the pavilion</div></li>
+        <li class="sube"><img src="campana.webp" alt="" width="600" height="513"><div><span class="hora">20:00</span>Dinner at the long table</div></li>
+        <li class="sube"><img class="alta" src="mandolina.webp" alt="" width="377" height="600"><div><span class="hora">23:00</span>Dancing on the terrace</div></li>
+      </ol>
+    </div>
+    <!-- La mesa, después del título y de los momentos, a todo el ancho y saliéndose de la pantalla (Joaquín) -->
+    <div class="mesa-marco sube"><img id="mesa" src="mesa-vertical.webp" alt="" width="1131" height="2745"></div>
+    <script>/* la otra opción de la mesa, para comparar: ?mesa=horizontal */
+    (() => { if (new URLSearchParams(location.search).get('mesa') !== 'horizontal') return;
+      document.documentElement.dataset.mesa = 'horizontal';
+      const i = document.getElementById('mesa'); i.src = 'mesa-horizontal.webp'; i.width = 2176; i.height = 869; })();</script>
+  </section>
+
+  <section aria-labelledby="h-lugar">
+    <div class="placa sube"><div class="hondo">
+      <span class="filo"></span>
+      <img class="g1" src="pabellon.webp" alt="" width="1300" height="1093">
+      <h2 class="t-seccion" id="h-lugar">The place</h2>
+      <p class="t-texto suave">An old orange estate above the bay of Nafplio, in the Peloponnese. Two hours by road from Athens; a coach leaves the old town at four.</p>
+      <div class="fila"><button class="boton" type="button"><span class="filo" data-grosor="1.5"></span><span>See the map</span></button></div>
+    </div></div>
+    <!-- la hoja, que antes estaba en Welcome junto a la naranja: aquí separa The place de las placas, sola (Joaquín) -->
+    <img class="sube esq-d hoja-esq" src="hoja.webp" alt="" width="579" height="600">
+  </section>
+
+  <section aria-labelledby="h-dormir">
+    <div class="placa sube"><div class="hondo">
+      <span class="filo" data-grosor="1.8"></span>
+      <div class="cerrojo toca">
+        <img class="chapa" src="cerradura.webp" alt="" width="593" height="600">
+        <img class="llave" src="llave.webp" alt="" width="426" height="700">
+      </div>
+      <h2 class="t-seccion" id="h-dormir">Where to stay</h2>
+      <p class="t-texto suave">Rooms are held for our guests in the old town of Nafplio, ten minutes from the estate. Mention the wedding when you book.</p>
+    </div></div>
+  </section>
+
+  <section class="junta" aria-labelledby="h-vestir">
+    <div class="placa sube"><div class="hondo">
+      <span class="filo" data-grosor="1.8"></span>
+      <img class="g2" src="sombrero.webp" alt="" width="700" height="697">
+      <h2 class="t-seccion" id="h-vestir">What to wear</h2>
+      <p class="t-texto suave">Garden formal, in light colours. The paths are gravel: flat shoes will thank you. Bring a hat for the ceremony.</p>
+    </div></div>
+  </section>
+
+  <section class="junta" aria-labelledby="h-menu">
+    <div class="placa sube"><div class="hondo">
+      <span class="filo" data-grosor="1.8"></span>
+      <div class="servicio">
+        <img class="taza" src="taza.webp" alt="" width="600" height="552">
+        <img class="jarra" src="jarra.webp" alt="" width="634" height="700">
+      </div>
+      <h2 class="t-seccion" id="h-menu">The menu</h2>
+      <p class="t-texto suave">Grilled fish, lemon and oregano, orange cake from the estate. Tell us about allergies in your reply.</p>
+    </div></div>
+  </section>
+
+  <section class="junta" aria-labelledby="h-regalos">
+    <div class="placa sube"><div class="hondo">
+      <span class="filo"></span>
+      <!-- Gifts se ve sin tocar (Joaquín): el texto está a la vista. El azucarero, más grande, se destapa solo y al tocarlo -->
+      <div class="azucarero toca" aria-hidden="true">
+        <img src="azucarero-cuenco.webp" alt="" width="617" height="700">
+        <img class="tapa" src="azucarero-tapa.webp" alt="" width="617" height="700">
+      </div>
+      <h2 class="t-seccion" id="h-regalos">Gifts</h2>
+      <p class="t-texto suave">Your company is the gift. Should you wish to add to it:</p>
+      <p class="versal">Account details go here</p>
+    </div></div>
+  </section>
+
+  <section aria-labelledby="h-preguntas">
+    <img class="g1 sube" src="fuente.webp" alt="" width="1300" height="1193">
+    <h2 class="t-seccion sube" id="h-preguntas">Questions</h2>
+    <div class="preguntas sube">
+      <details name="preguntas"><summary>Can I bring the children?</summary><p class="t-texto suave">Of course. There will be a table and a garden of their own.</p></details>
+      <details name="preguntas"><summary>What if it rains?</summary><p class="t-texto suave">The pavilion is covered, and May is kind in Nafplio.</p></details>
+      <details name="preguntas"><summary>Until what time?</summary><p class="t-texto suave">The last coach back to the old town leaves at two.</p></details>
+    </div>
+    <img class="sube esq-i ramita-esq" src="ramita.webp" alt="" width="600" height="590">
+  </section>
+
+  <section aria-labelledby="h-rsvp">
+    <div class="placa sube"><div class="hondo">
+      <span class="filo"></span>
+      <button class="azahar" type="button" aria-pressed="false" aria-label="I will be there">
+        <img src="azahar-palido.webp" alt="" width="600" height="589">
+        <img class="cae" src="gota.webp" alt="" width="371" height="424">
+        <img class="tinte" src="azahar-palido-tinte.webp" alt="" width="600" height="589">
+      </button>
+      <h2 class="t-seccion" id="h-rsvp">Will you join us?</h2>
+      <p class="aviso pista" aria-live="polite"><span class="no">Tap the blossom to say yes</span><span class="si">Yes, we will be there</span></p>
+      <form onsubmit="return false">
+        <div class="campo"><label for="nombre">Your name</label><input id="nombre" name="name" type="text" autocomplete="name" placeholder="Name and surname"><span class="linea"></span></div>
+        <div class="campo"><label for="nota">Anything we should know</label><input id="nota" name="note" type="text" placeholder="Allergies, a song…"><span class="linea"></span></div>
+        <div class="fila"><button class="boton" type="submit"><span class="filo" data-grosor="1.5"></span><span>Send reply</span></button></div>
+      </form>
+    </div></div>
+  </section>
+</main>
+
+<footer class="cierre">
+  <h2 class="t-seccion">See you<br>in the grove</h2>
+  <p class="versal">Tessa &amp; Tobias</p>
+</footer>
+
+<script src="porcelana.js"></script>
+<script src="movimiento.js" onerror="sinMov()"></script>
+<script>/* Cuenta atrás hasta la ceremonia: 23 May 2027, 17:00 en Grecia (UTC+3). Sin JavaScript queda la fecha. */
+(() => {
+  const caja = document.querySelector('.cuenta'), fecha = document.querySelector('.fecha'); if (!caja) return;
+  const dia = Date.UTC(2027, 4, 23, 14, 0), dos = (n) => String(n).padStart(2, '0');
+  const pon = () => {
+    const falta = dia - Date.now(), s = Math.floor(falta / 1000), m = Math.floor(s / 60);
+    if (falta <= 0) { caja.hidden = true; if (fecha) fecha.hidden = false; return; }
+    caja.querySelector('[data-u=d]').textContent = Math.floor(m / 1440);
+    caja.querySelector('[data-u=h]').textContent = dos(Math.floor(m / 60) % 24);
+    caja.querySelector('[data-u=m]').textContent = dos(m % 60);
+    caja.querySelector('[data-u=s]').textContent = dos(s % 60);
+  };
+  /* corre segundo a segundo, para que se vea viva */
+  caja.hidden = false; if (fecha) fecha.hidden = true; pon(); setInterval(pon, 1000);
+})();</script>
+</body>
+</html>

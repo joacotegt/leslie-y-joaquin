@@ -1,0 +1,185 @@
+/* Tipografías guardadas en el proyecto (fuentes/): la carta no depende de Google. */
+@font-face {
+  font-family: 'Bodoni Moda';
+  font-style: italic;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(bodoni-moda-italic-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Bodoni Moda';
+  font-style: italic;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(bodoni-moda-italic-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Bodoni Moda';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(bodoni-moda-normal-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Bodoni Moda';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(bodoni-moda-normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 300 500;
+  font-display: swap;
+  src: url(jost-normal-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 300 500;
+  font-display: swap;
+  src: url(jost-normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Sistema de Porcelana: fondo, tipografía, tarjetas, filetes e interfaz.
+   La luz viene siempre de arriba a la izquierda: los cantos de arriba y de la izquierda son claros,
+   las sombras caen abajo a la derecha. Un solo color además del blanco: el cobalto. */
+:root {
+  --bizcocho: #f3f1ec;      /* fondo */
+  --placa: #fbfaf7;         /* tarjetas */
+  --cobalto: #1f3f8f;       /* tinta */
+  --suave: #586080;         /* texto suave: 5,4:1 sobre el bizcocho */
+  --lavado: #9db4dc;        /* cobalto lavado */
+  --lampara: #ecdcae;       /* luz de lámpara */
+  --sombra: #cdc8bf;        /* sombra del relieve */
+  --sombra-rgb: 122 112 98; /* la misma sombra, tibia, para transparencias */
+  --titulo: "Bodoni Moda", "Bodoni 72", Didot, "Bodoni MT", Georgia, serif;
+  --rotulo: Jost, "Century Gothic", "Avenir Next", system-ui, sans-serif;
+  --canto: .7rem;          /* ancho del borde alzado de la placa */
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; color: var(--cobalto); background: var(--bizcocho) url(03-porcelana-bizcocho.webp) 0 0 / 384px 384px;
+  font-family: var(--titulo); font-optical-sizing: auto; font-size: 1.0625rem; line-height: 1.55;
+  overflow-wrap: break-word; -webkit-font-smoothing: antialiased;
+}
+
+/* —— Tipografía —— */
+.t-titulo { font: italic 400 clamp(2.2rem, 1.5rem + 5vw, 3.3rem)/1.05 var(--titulo); letter-spacing: -.005em; margin: 0; text-wrap: balance; }
+.t-seccion { font: italic 400 clamp(1.7rem, 1.3rem + 2.2vw, 2.4rem)/1.12 var(--titulo); margin: 0; text-wrap: balance; }
+.t-frase { font-style: italic; font-size: 1.2rem; line-height: 1.4; color: var(--suave); margin: 0; text-wrap: balance; }
+.t-texto { margin: 0; max-inline-size: 34ch; text-wrap: pretty; }
+.t-texto.suave, .suave { color: var(--suave); }
+.versal { font: 400 .74rem/1.3 var(--rotulo); letter-spacing: .26em; text-transform: uppercase; margin: 0; }
+.cifra { font: 400 2.5rem/1 var(--titulo); font-variant-numeric: lining-nums tabular-nums; }
+/* en pantallas de un solo punto por píxel los trazos finos de la didona se pierden: van un punto más gruesos */
+@media (resolution < 1.5dppx) { .t-titulo, .t-seccion, .t-frase, .cifra, .aviso { font-weight: 500; } }
+
+/* —— Tarjeta: placa de porcelana con borde alzado ——
+   .placa es el borde alzado; .hondo, el fondo rebajado, más liso y más blanco. */
+.placa {
+  position: relative; padding: var(--canto); border-radius: .42rem;
+  background: var(--bizcocho) url(03-porcelana-bizcocho.webp) 40px 90px / 384px 384px;
+  box-shadow:
+    inset 1px 1px 0 rgb(255 255 255 / .95),                 /* canto de arriba y de la izquierda, a la luz */
+    inset -1px -1px 0 rgb(var(--sombra-rgb) / .22),         /* canto de abajo y de la derecha, en sombra */
+    1px 1px 0 rgb(var(--sombra-rgb) / .28),                 /* grosor de la placa */
+    2px 3px 0 rgb(var(--sombra-rgb) / .12),
+    5px 7px 9px rgb(var(--sombra-rgb) / .30),               /* sombra que cae sobre el fondo */
+    12px 16px 26px rgb(var(--sombra-rgb) / .16);
+}
+.hondo {
+  container-type: inline-size;
+  position: relative; border-radius: .16rem; padding: 2.1rem clamp(1.05rem, 6.5cqi, 1.6rem) 2.2rem;
+  background: var(--placa) url(placa.webp) 0 0 / 384px 384px;
+  box-shadow:
+    inset 4px 4px 5px rgb(var(--sombra-rgb) / .36),         /* la pared de arriba y de la izquierda da sombra al fondo */
+    inset 1.5px 1.5px 0 rgb(var(--sombra-rgb) / .44),
+    inset -1px -1px 0 rgb(255 255 255 / .9),                /* la pared de abajo y de la derecha recibe la luz */
+    inset -3px -3px 5px rgb(255 255 255 / .55);
+}
+/* El filo de cobalto pintado a mano lo dibuja porcelana.js en un lienzo. Sin JS queda una línea fina. */
+.filo { position: absolute; inset: .3rem; pointer-events: none; border: 1.5px solid rgb(31 63 143 / .8); border-radius: 1px; }
+.filo.pintado { border: 0; }
+.filo canvas { mix-blend-mode: multiply; position: absolute; inset: -5px; inline-size: calc(100% + 10px); block-size: calc(100% + 10px); display: block; }
+.hondo > :not(.filo) { position: relative; }
+
+/* —— Filete: una línea de cobalto pintada a mano —— */
+.filete { position: relative; block-size: 9px; inline-size: min(9rem, 60%); margin: 1.4rem auto; border: 0; }
+.filete::before { content: ""; position: absolute; inset: 4px 0 auto; border-top: 1.5px solid rgb(31 63 143 / .8); }
+.filete.pintado::before { content: none; }
+.filete canvas { mix-blend-mode: multiply; position: absolute; inset: 0; inline-size: 100%; block-size: 100%; display: block; }
+
+/* —— Botón: una plaquita de porcelana con el mismo filo —— */
+.boton {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .6em;
+  min-block-size: 3rem; padding: .85rem 1.9rem; border: 0; border-radius: .34rem; cursor: pointer;
+  font: 500 .78rem/1.2 var(--rotulo); letter-spacing: .24em; text-transform: uppercase; color: var(--cobalto); text-decoration: none;
+  background: var(--placa) url(placa.webp) 30px 10px / 384px 384px;
+  box-shadow:
+    inset 1px 1px 0 #fff, inset -1px -1px 0 rgb(var(--sombra-rgb) / .22),
+    1px 1px 0 rgb(var(--sombra-rgb) / .3), 3px 4px 6px rgb(var(--sombra-rgb) / .30), 7px 9px 16px rgb(var(--sombra-rgb) / .14);
+  transition: translate .18s ease, box-shadow .18s ease;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.boton .filo { inset: .28rem; }
+.boton > span:not(.filo) { position: relative; }
+@media (hover: hover) { .boton:hover { translate: -.5px -.5px; box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 rgb(var(--sombra-rgb) / .22), 1px 1px 0 rgb(var(--sombra-rgb) / .3), 4px 6px 8px rgb(var(--sombra-rgb) / .30), 9px 12px 20px rgb(var(--sombra-rgb) / .15); } }
+.boton:active { translate: 2px 3px; box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 rgb(var(--sombra-rgb) / .22), 1px 1px 1px rgb(var(--sombra-rgb) / .34); }
+:focus-visible { outline: 1.5px solid rgb(31 63 143 / .75); outline-offset: 5px; border-radius: .5rem; }
+
+/* —— Campo de una línea —— */
+.campo { display: grid; gap: .15rem; text-align: start; }
+.campo label { font: 400 .72rem/1.3 var(--rotulo); letter-spacing: .22em; text-transform: uppercase; color: var(--suave); }
+.campo input, .campo select, .campo textarea {
+  inline-size: 100%; padding: .5rem 0 .45rem; border: 0; border-block-end: 1.5px solid rgb(31 63 143 / .75); border-radius: 0; outline-offset: 6px;
+  background: none; color: var(--cobalto); font: 400 1.125rem/1.4 var(--titulo); font-optical-sizing: auto;
+}
+.campo input::placeholder, .campo textarea::placeholder { color: var(--suave); opacity: 1; font-style: italic; }
+/* la línea del campo también va pintada a mano (porcelana.js); al escribir en él, se carga de pigmento */
+.campo .linea { position: relative; block-size: 7px; margin-block-start: -5px; pointer-events: none; opacity: .8; transition: opacity .2s ease; }
+.campo .linea canvas { mix-blend-mode: multiply; position: absolute; inset: 0; inline-size: 100%; block-size: 100%; display: block; }
+.campo:has(.linea.pintado) :is(input, select, textarea) { border-block-end-color: transparent; }
+/* el foco se marca como se marcaría en la pieza: la línea se carga y aparece un punto de cobalto junto al rótulo */
+.campo:focus-within .linea { opacity: 1; }
+.campo label::after { content: ""; display: inline-block; inline-size: .42em; block-size: .42em; margin-inline-start: .5em; border-radius: 50%; background: var(--cobalto); scale: 0; transition: scale .2s ease; vertical-align: .12em; }
+.campo:focus-within label { color: var(--cobalto); }
+.campo:focus-within label::after { scale: 1; }
+/* con teclado, además, una segunda línea fina bajo la pintada: filete doble */
+.campo:has(:focus-visible) :is(input, select, textarea) { border-block-end-color: rgb(31 63 143 / .6); }
+.campo input:focus-visible, .campo select:focus-visible, .campo textarea:focus-visible { outline: 0; }
+.campo :is(input, select) { min-block-size: 2.75rem; }
+
+/* —— Sonido: un punto de cobalto —— */
+.sonido {
+  inline-size: 2.75rem; block-size: 2.75rem; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer;
+  display: inline-grid; place-items: center; -webkit-tap-highlight-color: transparent;
+}
+.sonido i {
+  inline-size: .95rem; block-size: .95rem; border-radius: 50%; display: block;
+  border: 1.5px solid var(--cobalto); background: transparent; transition: background-color .25s ease, box-shadow .25s ease;
+}
+.sonido[aria-pressed="true"] i {
+  /* una gota de cobalto mate: el pigmento se carga hacia el borde, sin brillo */
+  background: radial-gradient(circle at 46% 44%, #2a4c9f, var(--cobalto) 70%, #1a3680);
+  box-shadow: .5px 1px 1px rgb(var(--sombra-rgb) / .4);
+}
+
+/* —— Aviso de tocar —— */
+.aviso { font: italic 400 1rem/1.3 var(--titulo); color: var(--suave); margin: 0; }
+
+/* —— Ornamento: el sello de azahar, uno solo —— */
+.sello {
+  display: block; inline-size: 6.4rem; block-size: auto; aspect-ratio: 1; border-radius: 50%;
+  box-shadow: 1px 1px 0 rgb(var(--sombra-rgb) / .3), 4px 6px 8px rgb(var(--sombra-rgb) / .34), 10px 14px 22px rgb(var(--sombra-rgb) / .18);
+}
+
+@media (prefers-reduced-motion: reduce) { .boton, .sonido i { transition: none; } }
