@@ -41,10 +41,13 @@
   function luz() {
     cx.globalAlpha = 1; cx.drawImage(im.dia, ...caja()); if (!seg || !T) return; if (seg >= 3) return cx.drawImage(im.noche, ...caja());
     const z = Math.floor(seg), f = (seg - z) * 1.3, d = datos.data; for (let k = 0; k < T.length; k++) { const t = T[k] - z; d[k * 4 + 3] = t < 0 ? 255 : t >= 1 ? 0 : 255 * suave((f - t) / .3); }
-    mx.putImageData(datos, 0, 0); cc.globalCompositeOperation = 'source-over'; cc.clearRect(0, 0, capa.width, capa.height); cc.drawImage(mascara, ...caja()); cc.globalCompositeOperation = 'source-in'; cc.drawImage(im.noche, ...caja()); cx.drawImage(capa, 0, 0); derrama();
+    const w = mascara.width, h = mascara.height, y0 = Math.floor(h * .5949), y1 = Math.round(h * .634), fu = suave((seg - .5) * 2);      // bajo el arco la luz no acaba en una raya: se va perdiendo hasta las cabezas de la mesa
+    const g0 = Math.floor(h * .757), fg = suave((seg - 1.5) * 2); if (seg > 1) for (let y = g0; y < g0 + 3; y++) { const a = 255 * fg * Math.min(1, (g0 + 3 - y) / 1.5); for (let k = y * w; k < (y + 1) * w; k++) if (d[k * 4 + 3] < a) d[k * 4 + 3] = a; }      // el canto del suelo se enciende con la mesa
+    if (seg < 2) for (let y = y0; y < y1; y++) { const a = 255 * fu * (1 - suave((y - y0) / (y1 - y0))); for (let k = y * w; k < (y + 1) * w; k++) if (d[k * 4 + 3] < a) d[k * 4 + 3] = a; }
+    derrama(); mx.putImageData(datos, 0, 0); cc.globalCompositeOperation = 'source-over'; cc.clearRect(0, 0, capa.width, capa.height); cc.drawImage(mascara, ...caja()); cc.globalCompositeOperation = 'source-in'; cc.drawImage(im.noche, ...caja()); cx.drawImage(capa, 0, 0);
   }
   function pinta() { const e = esc.dataset.estado; if (e === 'cerrada') cx.drawImage(im.carta, ...caja()); else if (e === 'abriendo') { if (video.readyState > 1) cx.drawImage(video, ...caja()); } else luz(); }
-  function medir() { const r = esc.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, 2), W = Math.round(r.width * k), H = Math.round(r.height * k); if (!W || (W === lz.width && H === lz.height)) return; lz.width = capa.width = W; lz.height = capa.height = H; cx.imageSmoothingQuality = 'high'; pinta(); }
+  function medir() { const r = esc.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, 3, Math.max(1, 1296 / (r.width || 1))), W = Math.round(r.width * k), H = Math.round(r.height * k); if (!W || (W === lz.width && H === lz.height)) return; lz.width = capa.width = W; lz.height = capa.height = H; cx.imageSmoothingQuality = 'high'; pinta(); }
   const asoma = e => { const r = e.getBoundingClientRect(); if (esc.offsetHeight > innerHeight + 2 && (r.top < 8 || r.bottom > innerHeight - 8)) e.scrollIntoView({ block: 'center', behavior: quieto.matches ? 'auto' : 'smooth' }); };
   function espera_toque(z) { zona = z; farol.dataset.z = z; farol.setAttribute('aria-label', 'Light the lantern: ' + NOMBRES[z]); estado('esperando'); setTimeout(asoma, 0, farol); }
   function enciende() {
@@ -54,7 +57,7 @@
   }
   farol.addEventListener('click', enciende);
   async function lee() { const v = ++vuelta; seg = 0; estado('leyendo'); viste(); luz(); hoja.focus({ preventScroll: true }); aviso.textContent = $('.panel').innerText.replace(/\s+/g, ' '); await espera(100); asoma($('.nombres')); await espera(quieto.matches ? 1200 : 3000); if (v === vuelta && esc.dataset.estado === 'leyendo') asoma($('.sigue')); }
-  async function levanta() { if (esc.dataset.estado !== 'leyendo') return; const v = ++vuelta; await listas; if (v !== vuelta) return; luz(); estado('levantando'); abrePuerta(); await espera(quieto.matches ? 0 : 2700); if (v === vuelta) { espera_toque(0); farol.focus({ preventScroll: true }); } }
+  async function levanta() { if (esc.dataset.estado !== 'leyendo') return; const v = ++vuelta; await listas; if (v !== vuelta) return; cc.drawImage(im.noche, ...caja()); luz(); estado('levantando'); abrePuerta(); await espera(quieto.matches ? 0 : 2700); if (v === vuelta) { espera_toque(0); farol.focus({ preventScroll: true }); } }
   function abre() {
     if (esc.dataset.estado !== 'cerrada' || !im.carta.naturalWidth) return; cancelAnimationFrame(cuadro); if (quieto.matches) return void lee();
     estado('abriendo'); video.currentTime = 0; const paso = () => { if (esc.dataset.estado !== 'abriendo') return; pinta(); cuadro = requestAnimationFrame(paso); }; video.play().then(() => { cuadro = requestAnimationFrame(paso); }, lee);

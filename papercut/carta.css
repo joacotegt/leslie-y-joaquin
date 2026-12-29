@@ -119,7 +119,7 @@ h1 { display: grid; justify-items: center; gap: .1rem; } h1 .y { margin-block: .
 .plaza { inline-size: calc(100% + 3.4rem); max-inline-size: none; margin-inline: -1.7rem; }
 .contra { inline-size: 15.5rem; aspect-ratio: 640 / 774; border: 0; padding: 0; background: url(img/ventana-3.webp) 0 0 / 300% 100% no-repeat; cursor: pointer; margin-block-end: .5rem; } .contra[data-f="2"] { background-position-x: 50%; } .contra[data-f="3"] { background-position-x: 100%; }
 .maleta { inline-size: 14.5rem; margin-block: .6rem -6.2rem; justify-self: end; margin-inline-end: -2.4rem; } section:has(.maleta) { padding-block-end: 3.4rem; }
-.jarra { inline-size: 10.5rem; justify-self: start; margin-block-end: .2rem; } .bici { inline-size: 16.5rem; margin-block: .4rem -5.6rem; justify-self: start; margin-inline-start: -2.6rem; } section:has(.bici) { padding-block-end: 3rem; }
+.menu { inline-size: 19rem; justify-self: center; margin-block-end: .5rem; } .bici { inline-size: 16.5rem; margin-block: .4rem -5.6rem; justify-self: start; margin-inline-start: -2.6rem; } section:has(.bici) { padding-block-end: 3rem; }
 .cuentab { padding: .7rem 1.1rem; color: var(--tinta); box-shadow: inset 1.5px 2px 3px rgb(var(--som) / .45), 1px 1px 0 #fff; }
 
 /* preguntas: ranuras en el papel */
